@@ -219,6 +219,51 @@ test("Short follow-ups retrieve the previous user's topic, not assistant claims"
   assert.doesNotMatch(excerpts.join("\n"), /moon landing/);
 });
 
+test("Database follow-up retrieves named database skills", () => {
+  const excerpts = retrievePortfolio([
+    { role: "user", text: "has he worked with databases?" },
+    { role: "assistant", text: "He has worked on the Database Technology platform." },
+    { role: "user", text: "what databases does he know?" },
+  ]);
+  const context = excerpts.join("\n");
+  assert.match(context, /MongoDB/i);
+  assert.match(context, /MySQL/i);
+});
+
+test("Database and AWS skills questions retrieve the relevant toolbox entries", () => {
+  for (const text of [
+    "what database skills does he have?",
+    "Which databases does he know?",
+    "Welche Datenbanken kennt er?",
+  ]) {
+    const context = retrievePortfolio([{ role: "user", text }]).join("\n");
+    assert.match(context, /MongoDB/i, text);
+    assert.match(context, /MySQL/i, text);
+    assert.match(context, /wide.column/i, text);
+  }
+  for (const text of ["what AWS services does he know?", "Welche AWS-Dienste kennt er?"]) {
+    const context = retrievePortfolio([{ role: "user", text }]).join("\n");
+    assert.match(context, /\bVPC\b/, text);
+    assert.match(context, /ECS Fargate/, text);
+    assert.match(context, /CloudTrail/, text);
+  }
+});
+
+test("Database follow-up sends the database skills to Cloudflare", async (t) => {
+  setEnv(t, cloudflareEnv);
+  const fetch = t.mock.method(globalThis, "fetch", async () =>
+    Response.json({ success: true, result: { response: "MongoDB and MySQL are listed." } }));
+  const res = await conversation("en", [
+    { role: "user", text: "has he worked with databases?" },
+    { role: "assistant", text: "He has worked on the Database Technology platform." },
+    { role: "user", text: "what databases does he know?" },
+  ]);
+  assert.equal(res.status, 200);
+  const body = JSON.parse(fetch.mock.calls[0].arguments[1].body);
+  assert.match(body.messages[0].content, /MongoDB/i);
+  assert.match(body.messages[0].content, /MySQL/i);
+});
+
 test("Cloudflare rejects malformed and failed provider responses", async (t) => {
   setEnv(t, cloudflareEnv);
   t.mock.method(console, "error", () => {});

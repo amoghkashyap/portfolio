@@ -1,7 +1,7 @@
 import site from "../../src/_data/site.js";
 
 const OMIT = new Set(["image", "detailImage", "photos", "gallery", "alt", "imageAlt", "portraitAlt", "href", "verify", "id", "category"]);
-const STOP = new Set("a an and are as at be can do does for from has he his how i in is it me of on or tell that the this to was what when where which who with you about amogh kashyap der die das ein eine einer und ist sind wie was wer wo von im in mit für über er seine seinen hat mir mich kann".split(" "));
+const STOP = new Set("a an and are as at be can do does for from has have he his how i in is it know knows me of on or tell that the this to was what when where which who with you about amogh kashyap der die das ein eine einer und ist sind wie was wer wo von im in mit für über er seine seinen hat haben kennt mir mich kann".split(" "));
 const GROUPS = [
   ["overview", "background", "experience", "erfahrung", "werdegang"],
   ["ai", "ki", "artificial", "intelligence"],
@@ -10,6 +10,7 @@ const GROUPS = [
   ["hobbies", "hobby", "interests", "freizeit", "hobbys"],
   ["impact", "value", "measurable", "business", "erfolg", "geschäftswert"],
   ["speaking", "talks", "speaker", "vorträge", "vortrag", "sprecher"],
+  ["database", "databases", "datenbank", "datenbanken"],
 ];
 
 function text(value, lang) {

@@ -269,7 +269,11 @@ export default {
     skillsTitle: { en: "Toolbox", de: "Werkzeugkasten" },
     skills: [
       { group: { en: "Cloud & IaC", de: "Cloud & IaC" }, items: ["AWS", "AWS CDK", "CloudFormation", "Terraform", "Azure", "Google Cloud"] },
-      { group: { en: "Data & streaming", de: "Daten & Streaming" }, items: ["Kinesis", "Lambda", "SQS", "S3", "Athena", "Kafka", "Redis", "MongoDB", "MySQL"] },
+      { group: { en: "AWS services", de: "AWS-Dienste" }, items: ["VPC", "EC2", "ECS Fargate", "EKS", "Lambda", "S3", "IAM", "CloudWatch", "CloudTrail", "Athena", "Kinesis", "SQS"] },
+      { group: { en: "Architecture", de: "Architektur" }, items: ["Solution Architecture", "Multi-Account Architecture", "Cloud Governance", "Microservices", "Event-Driven Architecture", "Serverless"] },
+      { group: { en: "Data & streaming", de: "Daten & Streaming" }, items: ["Kinesis", "Lambda", "SQS", "S3", "Athena", "Kafka"] },
+      { group: { en: "Databases", de: "Datenbanken" }, items: ["MongoDB", "MySQL", "NoSQL", "Wide-column databases"] },
+      { group: { en: "Caching", de: "Caching" }, items: ["Redis", "Memcache"] },
       { group: { en: "Delivery", de: "Delivery" }, items: ["Git", "CI/CD", "CodePipeline", "Jenkins", "Docker", "Kubernetes", "SonarQube"] },
       { group: { en: "AI enablement", de: "KI-Enablement" }, items: ["AI guardrails", "Agent skills", "Plugin development", "AI workflow automation"] },
       { group: { en: "Integration & IoT", de: "Integration & IoT" }, items: ["MQTT", "OPC UA", "REST", "gRPC", "GraphQL", "WebSockets", "ESP32", "Raspberry Pi"] },
