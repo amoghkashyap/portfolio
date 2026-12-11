@@ -5,7 +5,7 @@ const STOP = new Set("a an and are as at be can do does for from has have he his
 const GROUPS = [
   ["overview", "background", "experience", "erfahrung", "werdegang"],
   ["ai", "ki", "artificial", "intelligence"],
-  ["leadership", "lead", "führung", "fuhrung", "team"],
+  ["leadership", "lead", "led", "leading", "führung", "fuhrung", "team", "teams", "geleitet"],
   ["certification", "certifications", "certified", "zertifizierung", "zertifizierungen"],
   ["hobbies", "hobby", "interests", "freizeit", "hobbys", "sports", "sport"],
   ["education", "study", "studied", "studies", "studiert", "studieren", "ausbildung"],
@@ -74,17 +74,28 @@ export function retrievePortfolio(messages) {
   const users = messages.filter((message) => message.role === "user");
   const latest = users.at(-1)?.text ?? "";
   const query = new Set(tokens(latest));
+  const shortFollowUp = query.size < 3 && users.length > 1;
   const employmentQuestion = /\b(?:jobs?|employment|employer|career|work history|stelle|stellen|arbeitgeber|werdegang)\b/i.test(latest)
     || (/\b(?:last|previous|current|latest|now|currently|before|previously|letzte|letzter|letzten|aktuelle|aktueller|derzeit|jetzt|vorher|zuvor)\b/i.test(latest)
       && /\b(?:role|position|work|worked|works|rolle|arbeit|arbeitet|arbeitete|gearbeitet|tätigkeit)\b/i.test(latest));
   // Short follow-ups need the previous user's subject, never model-generated facts.
-  if (!employmentQuestion && query.size < 3 && users.length > 1) {
+  if (!employmentQuestion && shortFollowUp) {
     tokens(users.at(-2).text).forEach((term) => query.add(term));
   }
   if (/\b(what does|who is|wer ist|was macht)\b/i.test(latest)) query.add("overview");
   for (const group of GROUPS) {
     if (group.some((term) => query.has(term))) group.forEach((term) => query.add(term));
   }
+
+  const isLeadershipQuestion = ["leadership", "lead", "led", "leading", "führung", "fuhrung", "geleitet"]
+    .some((term) => query.has(term));
+  const subject = `${latest} ${shortFollowUp ? users.at(-2).text : ""}`.toLocaleLowerCase();
+  const specifiedEmployer = site.experience.items.find((job) =>
+    subject.includes(job.org.toLocaleLowerCase()) ||
+    (job.org === "Volkswagen AG" && /\b(?:vw|volkswagen)\b/i.test(subject)));
+  const leadershipCareer = isLeadershipQuestion && !/\b(?:dbt|scb)\b/i.test(subject)
+    ? documents.find((doc) => doc.title === `Career: ${(specifiedEmployer ?? site.experience.items[0]).org}`)
+    : undefined;
 
   const ranked = documents.map((doc) => {
     let score = 0;
@@ -100,7 +111,15 @@ export function retrievePortfolio(messages) {
 
   const selected = employmentQuestion ? [employmentHistory] : [];
   let length = employmentQuestion ? employmentHistory.length : 0;
+  if (leadershipCareer) {
+    const excerpt = `${leadershipCareer.title}\n${leadershipCareer.body}`;
+    if (length + excerpt.length <= 5000) {
+      selected.push(excerpt);
+      length += excerpt.length;
+    }
+  }
   for (const { doc } of ranked) {
+    if (doc === leadershipCareer) continue;
     const excerpt = `${doc.title}\n${doc.body}`;
     if (length + excerpt.length > 5000) continue;
     selected.push(excerpt);

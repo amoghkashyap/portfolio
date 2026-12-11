@@ -226,6 +226,42 @@ test("Common education, language, award and leisure questions retrieve relevant 
   }
 });
 
+test("General leadership questions include Volkswagen cross-vendor team experience", () => {
+  for (const question of [
+    "has he led teams?",
+    "What is his leadership experience?",
+    "How many engineers does he lead?",
+    "Hat er Teams geleitet?",
+  ]) {
+    const excerpts = retrievePortfolio([{ role: "user", text: question }]);
+    assert.match(excerpts.join("\n"), /Volkswagen AG[\s\S]*7[–-]10[\s\S]*vendor/i, question);
+    assert.ok(excerpts.length <= 3);
+    assert.ok(excerpts.join("").length <= 5000);
+  }
+});
+
+test("Leadership questions about Nokia keep Nokia context", () => {
+  const excerpts = retrievePortfolio([{ role: "user", text: "What team did he lead at Nokia?" }]);
+  assert.match(excerpts.join("\n"), /Nokia[\s\S]*3.person team/i);
+  const followUp = retrievePortfolio([
+    { role: "user", text: "What did he do at Nokia?" },
+    { role: "assistant", text: "He led a team." },
+    { role: "user", text: "How many teams?" },
+  ]);
+  assert.match(followUp.join("\n"), /Nokia[\s\S]*3.person team/i);
+});
+
+test("Cloudflare receives Volkswagen leadership facts for the reported question", async (t) => {
+  setEnv(t, cloudflareEnv);
+  const fetch = t.mock.method(globalThis, "fetch", async () =>
+    Response.json({ success: true, result: { response: "Leadership answer." } }));
+  const res = await question("en", "has he led teams?");
+  assert.equal(res.status, 200);
+  const prompt = JSON.parse(fetch.mock.calls[0].arguments[1].body).messages[0].content;
+  assert.match(prompt, /Volkswagen AG[\s\S]*7[–-]10[\s\S]*vendor/i);
+  assert.match(prompt, /prioritize the current role when relevant/i);
+});
+
 test("Short follow-ups retrieve the previous user's topic, not assistant claims", () => {
   const excerpts = retrievePortfolio([
     { role: "user", text: "Tell me about the DBT platform" },
