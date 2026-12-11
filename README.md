@@ -2,6 +2,38 @@
 
 [![Netlify Status](https://api.netlify.com/api/v1/badges/1950a083-663c-4223-a7ff-5cfb6dbad306/deploy-status)](https://app.netlify.com/sites/affectionate-jepsen-53cfc0/deploys)
 
+## Development
+
+The site is built with [Eleventy](https://www.11ty.dev/) (Node 20+).
+
+```sh
+npm install
+npm start        # dev server with live reload
+npm run build    # writes the site to _site/
+```
+
+All English and German copy lives in `src/_data/site.js`. A value is either a
+shared string or an `{ en, de }` pair. `src/index.njk` renders `/` (English)
+and `/de/` (German) from that one source. Images in `src/images/` are converted
+to responsive AVIF/WebP/JPEG at build time; only images referenced from the
+template are published.
+
+Netlify builds with `netlify.toml` (`npm run build`, publish `_site`). The
+contact forms use Netlify Forms. After deploying, check that
+`portfolio-contact-en` and `portfolio-contact-de` appear in Netlify, then send a
+test message from each language. The dev server does not process submissions.
+
+### "Ask about me" assistant
+
+`netlify/functions/ask.mjs` serves `/api/ask`. It sends the visitor's question
+plus the whole English profile from `src/_data/site.js` to the Gemini API, so the
+assistant only knows what the site shows. To enable it, create a free key in
+[Google AI Studio](https://aistudio.google.com/api-keys) and add it in Netlify
+as the environment variable `GEMINI_API_KEY`, then redeploy. `GEMINI_MODEL`
+optionally overrides the default free-tier model (`gemini-3.5-flash-lite`).
+Without a key, the chat shows an "offline" message and points to the contact
+form. Use `netlify dev` to try it locally.
+
 # MIT License
 
 Copyright (c) 2020 Amogh Harishanand Kashyap
