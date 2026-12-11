@@ -102,12 +102,12 @@ export default {
       en: [
         "Teams rarely struggle with the technology itself. They struggle with everything around it: unclear ownership, slow environments, inconsistent standards. My job is to remove that friction. I design the architecture, turn it into reusable templates and guardrails, and own the product decisions so engineers can focus on building.",
         "My background runs from electronics and telecom R&D through industrial IoT to enterprise cloud platforms. That range lets me talk to the people who use a system, the engineers who build it and the stakeholders who fund it, and get them pulling in the same direction.",
-        "Today I spend less time writing code and more time making development itself faster and safer: AI guardrails, agent skills and plugins that let whole teams use AI-assisted workflows with confidence. I am currently working towards an Anthropic architecture certification.",
+        "Today I spend less time writing code and more time making development itself faster and safer: AI guardrails, agent skills and plugins that let whole teams use AI-assisted workflows with confidence. I’m currently preparing for Anthropic’s Claude Certified Architect – Foundations exam.",
       ],
       de: [
         "Teams scheitern selten an der Technologie selbst, sondern an allem drumherum: unklare Verantwortung, langsame Umgebungen, uneinheitliche Standards. Meine Aufgabe ist es, diese Reibung zu beseitigen. Ich entwerfe die Architektur, mache daraus wiederverwendbare Vorlagen und Leitplanken und treffe die Produktentscheidungen, damit sich Entwickler aufs Bauen konzentrieren können.",
         "Mein Weg führt von Elektronik und Telekommunikations-F&E über industrielles IoT bis zu Cloud-Plattformen im Konzern. Dadurch spreche ich die Sprache der Anwender, der Entwickler und der Stakeholder, die das Budget geben, und bringe sie in dieselbe Richtung.",
-        "Heute schreibe ich weniger Code und sorge stattdessen dafür, dass Entwicklung schneller und sicherer wird: KI-Leitplanken, Agent-Skills und Plugins, mit denen ganze Teams KI-gestützte Abläufe verlässlich nutzen. Derzeit arbeite ich auf eine Architektur-Zertifizierung von Anthropic hin.",
+        "Heute schreibe ich weniger Code und sorge stattdessen dafür, dass Entwicklung schneller und sicherer wird: KI-Leitplanken, Agent-Skills und Plugins, mit denen ganze Teams KI-gestützte Abläufe verlässlich nutzen. Derzeit bereite ich mich auf die Prüfung „Claude Certified Architect – Foundations“ von Anthropic vor.",
       ],
     },
     quote: {
@@ -254,8 +254,8 @@ export default {
       {
         title: { en: "AI enablement & governance", de: "KI-Enablement & Governance" },
         bullets: {
-          en: ["Guardrails for safe, compliant AI-assisted development", "Agent skills and plugins that encode team know-how", "AI-accelerated automation of delivery workflows", "Working towards an Anthropic architecture certification"],
-          de: ["Leitplanken für sichere, regelkonforme KI-gestützte Entwicklung", "Agent-Skills und Plugins, die Teamwissen nutzbar machen", "KI-beschleunigte Automatisierung von Lieferprozessen", "Auf dem Weg zu einer Architektur-Zertifizierung von Anthropic"],
+          en: ["Guardrails for safe, compliant AI-assisted development", "Agent skills and plugins that encode team know-how", "AI-accelerated automation of delivery workflows", "Claude Certified Architect – Foundations (in progress)"],
+          de: ["Leitplanken für sichere, regelkonforme KI-gestützte Entwicklung", "Agent-Skills und Plugins, die Teamwissen nutzbar machen", "KI-beschleunigte Automatisierung von Lieferprozessen", "Claude Certified Architect – Foundations (in Vorbereitung)"],
         },
       },
       {
@@ -515,18 +515,18 @@ export default {
     kicker: { en: "Speaking & community", de: "Vorträge & Engagement" },
     title: { en: "Sharing what I learn", de: "Wissen weitergeben" },
     intro: {
-      en: "Since my Nokia years I have given talks and workshops on IoT, wireless systems and deep learning at engineering colleges and faculty development programmes, and later shared my story with the Indian community in Germany.",
-      de: "Seit meiner Zeit bei Nokia halte ich Vorträge und Workshops zu IoT, drahtlosen Systemen und Deep Learning an Ingenieurhochschulen und in Weiterbildungsprogrammen für Lehrende. Später habe ich meine Geschichte auch mit der indischen Community in Deutschland geteilt.",
+      en: "Since my Nokia years I have given talks and workshops on IoT, wireless systems and deep learning at engineering colleges and faculty development programmes. In Germany, I also took part in the first India@75 interactive session at the Consulate General of India in Frankfurt.",
+      de: "Seit meiner Zeit bei Nokia halte ich Vorträge und Workshops zu IoT, drahtlosen Systemen und Deep Learning an Ingenieurhochschulen und in Weiterbildungsprogrammen für Lehrende. In Deutschland nahm ich außerdem an der ersten interaktiven India@75-Gesprächsrunde des indischen Generalkonsulats in Frankfurt teil.",
     },
     featured: {
       image: "h7.jpg",
-      alt: { en: "India@75 poster announcing the interactive session “Some roads less traveled” by the Consulate General of India, Frankfurt", de: "India@75-Plakat zur interaktiven Veranstaltung „Some roads less traveled“ des Generalkonsulats von Indien in Frankfurt" },
+      alt: { en: "Amogh Kashyap in conversation with Dr. Benesh Joseph at the Consulate General of India, Frankfurt", de: "Amogh Kashyap im Gespräch mit Dr. Benesh Joseph im indischen Generalkonsulat in Frankfurt" },
       label: { en: "Featured · Consulate General of India, Frankfurt", de: "Highlight · Generalkonsulat von Indien, Frankfurt" },
-      title: "Some roads less traveled",
-      subtitle: { en: "Interactive session with Dr. Benesh Joseph · India@75", de: "Interaktive Gesprächsrunde mit Dr. Benesh Joseph · India@75" },
+      title: "Some Roads Less Travelled",
+      subtitle: { en: "Inaugural India@75 interactive session · Dr. Benesh Joseph", de: "Erste interaktive India@75-Gesprächsrunde · Dr. Benesh Joseph" },
       text: {
-        en: "It was an honour to be part of India@75, an initiative by the Consulate General of India in Frankfurt to showcase cooperation between India and Germany in science, technology and higher education. In an interactive session with Dr. Benesh Joseph, I talked about my path from Bengaluru to German industry and the less obvious choices along the way.",
-        de: "Es war mir eine Ehre, Teil von India@75 zu sein, einer Initiative des Generalkonsulats von Indien in Frankfurt, die die Zusammenarbeit zwischen Indien und Deutschland in Wissenschaft, Technologie und Hochschulbildung zeigt. In einer interaktiven Gesprächsrunde mit Dr. Benesh Joseph habe ich über meinen Weg von Bengaluru in die deutsche Industrie und die weniger naheliegenden Entscheidungen auf diesem Weg gesprochen.",
+        en: "I joined Dr. Benesh Joseph for the first interactive session of the India@75 initiative at the Consulate General of India in Frankfurt. “Some Roads Less Travelled” explored his life journey, experiences and the choices that shaped his path.",
+        de: "Bei der ersten interaktiven Gesprächsrunde der India@75-Initiative im indischen Generalkonsulat in Frankfurt war ich mit Dr. Benesh Joseph im Gespräch. „Some Roads Less Travelled“ widmete sich seinem Lebensweg, seinen Erfahrungen und den Entscheidungen, die ihn geprägt haben.",
       },
     },
     talks: [
