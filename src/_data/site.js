@@ -729,10 +729,33 @@ export default {
       en: "Hi! Ask me anything about Amogh’s experience, projects or skills.",
       de: "Hallo! Frag mich alles zu Amoghs Erfahrung, Projekten oder Fähigkeiten.",
     },
-    suggestions: {
-      en: ["What does Amogh do at Volkswagen?", "How does he use AI in delivery?", "What is his biggest measurable impact?"],
-      de: ["Was macht Amogh bei Volkswagen?", "Wie nutzt er KI in der Softwarelieferung?", "Was ist sein größter messbarer Erfolg?"],
+    salaryRefusal: {
+      en: "I don't share salary or compensation information. Please contact Amogh directly.",
+      de: "Ich teile keine Informationen zu Gehalt oder Vergütung. Bitte kontaktiere Amogh direkt.",
     },
+    suggestions: [
+      {
+        question: { en: "What does Amogh do at Volkswagen?", de: "Was macht Amogh bei Volkswagen?" },
+        answer: {
+          en: "Amogh is a Solutions Architect and Product Owner at Volkswagen. He leads the consolidation of three legacy body-shop databases into one AWS platform serving 12 manufacturing plants and coordinates a team of 7–10 engineers across two vendors.",
+          de: "Amogh ist Solutions Architect und Product Owner bei Volkswagen. Er leitet die Zusammenführung von drei Karosseriebau-Datenbanken zu einer AWS-Plattform für 12 Werke und koordiniert 7–10 Entwickler aus zwei Dienstleisterfirmen.",
+        },
+      },
+      {
+        question: { en: "How does he use AI in delivery?", de: "Wie nutzt er KI in der Softwarelieferung?" },
+        answer: {
+          en: "Amogh helps engineering teams use AI safely and consistently. He defines guardrails and uses agent skills, plugins, and workflow automation to make AI-assisted delivery repeatable. His focus is enabling teams rather than training models.",
+          de: "Amogh hilft Entwicklungsteams, KI sicher und einheitlich einzusetzen. Er definiert Leitplanken und nutzt Agent-Skills, Plugins und Automatisierung, um KI-gestützte Softwarelieferung wiederholbar zu machen. Sein Fokus liegt darauf, Teams zu befähigen, nicht darauf, Modelle zu trainieren.",
+        },
+      },
+      {
+        question: { en: "What is his biggest measurable impact?", de: "Was ist sein größter messbarer Erfolg?" },
+        answer: {
+          en: "As Product Owner for Volkswagen’s Smart Car Body AI platform, Amogh helped deliver €1.2M in annual business value by speeding up error detection and improving dimensional precision in car body production.",
+          de: "Als Product Owner der KI-Plattform Smart Car Body bei Volkswagen trug Amogh zu einem jährlichen Geschäftswert von 1,2 Mio. € bei. Die Plattform beschleunigte die Fehlererkennung und verbesserte die Maßgenauigkeit im Karosseriebau.",
+        },
+      },
+    ],
     label: { en: "Your question", de: "Deine Frage" },
     placeholder: { en: "e.g. Has he led teams?", de: "z. B. Hat er Teams geführt?" },
     submit: { en: "Ask", de: "Fragen" },

@@ -1,0 +1,100 @@
+import site from "../../src/_data/site.js";
+
+const OMIT = new Set(["image", "detailImage", "photos", "gallery", "alt", "imageAlt", "portraitAlt", "href", "verify", "id", "category"]);
+const STOP = new Set("a an and are as at be can do does for from has he his how i in is it me of on or tell that the this to was what when where which who with you about amogh kashyap der die das ein eine einer und ist sind wie was wer wo von im in mit für über er seine seinen hat mir mich kann".split(" "));
+const GROUPS = [
+  ["overview", "background", "experience", "erfahrung", "werdegang"],
+  ["ai", "ki", "artificial", "intelligence"],
+  ["leadership", "lead", "führung", "fuhrung", "team"],
+  ["certification", "certifications", "certified", "zertifizierung", "zertifizierungen"],
+  ["hobbies", "hobby", "interests", "freizeit", "hobbys"],
+  ["impact", "value", "measurable", "business", "erfolg", "geschäftswert"],
+  ["speaking", "talks", "speaker", "vorträge", "vortrag", "sprecher"],
+];
+
+function text(value, lang) {
+  if (typeof value === "string") return value;
+  if (Array.isArray(value)) return value.map((v) => text(v, lang)).filter(Boolean).join("\n");
+  if (!value || typeof value !== "object") return "";
+  if ("en" in value && "de" in value) return text(value[lang], lang);
+  return Object.entries(value).filter(([key]) => !OMIT.has(key))
+    .map(([key, v]) => `${key}: ${text(v, lang)}`).join("\n");
+}
+
+function tokens(value) {
+  return value.toLocaleLowerCase().normalize("NFKC").match(/[\p{L}\p{N}+#]+/gu)?.filter((word) => !STOP.has(word)) ?? [];
+}
+
+const documents = [];
+function add(title, value) {
+  const en = text(value, "en");
+  const de = text(value, "de");
+  // Split long stories on paragraph boundaries, keeping their section title.
+  let chunk = "";
+  const chunks = [];
+  for (const paragraph of en.split("\n")) {
+    if (chunk.length + paragraph.length > 1500 && chunk) {
+      chunks.push(chunk);
+      chunk = "";
+    }
+    chunk += `${paragraph}\n`;
+  }
+  if (chunk) chunks.push(chunk);
+  for (const body of chunks) {
+    const terms = tokens(`${title}\n${body}\n${de}`);
+    documents.push({ title, body: body.trim(), terms });
+  }
+}
+
+add("Overview: current work, experience, background, career, beruflicher Werdegang", { currentRole: site.hero.eyebrow, description: site.meta.description, introduction: site.hero.lede });
+site.about.paragraphs.en.forEach((paragraph, i) => add("About: architecture, AI delivery", { en: paragraph, de: site.about.paragraphs.de[i] }));
+site.experience.items.forEach((job) => add(`Career: ${job.org}`, job));
+site.projects.items.forEach((project) => add(`Project: ${text(project.title, "en")}`, project));
+site.expertise.areas.forEach((area) => add(`Expertise: ${text(area.title, "en")}`, area));
+site.expertise.skills.forEach((group) => add(`Skills: ${text(group.group, "en")}`, group));
+add("Public speaking: India@75, consulate, Frankfurt", site.speaking.featured);
+site.speaking.talks.forEach((talk) => add(`Speaking: ${text(talk.title, "en")}`, talk));
+for (const key of ["education", "achievements", "certifications", "publications", "languages"]) {
+  add(key, site.credentials[key]);
+}
+add("Hobbies, interests, life outside work, Freizeit", { intro: site.life.intro, caption: site.life.feature.caption });
+site.testimonials.items.forEach((item) => add(`Testimonial: ${item.name}`, item));
+
+const averageLength = documents.reduce((sum, doc) => sum + doc.terms.length, 0) / documents.length;
+
+export function retrievePortfolio(messages) {
+  const users = messages.filter((message) => message.role === "user");
+  const latest = users.at(-1)?.text ?? "";
+  const query = new Set(tokens(latest));
+  // Short follow-ups need the previous user's subject, never model-generated facts.
+  if (query.size < 3 && users.length > 1) {
+    tokens(users.at(-2).text).forEach((term) => query.add(term));
+  }
+  if (/\b(what does|who is|wer ist|was macht)\b/i.test(latest)) query.add("overview");
+  for (const group of GROUPS) {
+    if (group.some((term) => query.has(term))) group.forEach((term) => query.add(term));
+  }
+
+  const ranked = documents.map((doc) => {
+    let score = 0;
+    for (const term of query) {
+      const frequency = doc.terms.filter((word) => word === term).length;
+      if (!frequency) continue;
+      const count = documents.filter((candidate) => candidate.terms.includes(term)).length;
+      const idf = Math.log(1 + (documents.length - count + 0.5) / (count + 0.5));
+      score += idf * frequency * 2.2 / (frequency + 1.2 * (0.25 + 0.75 * doc.terms.length / averageLength));
+    }
+    return { doc, score };
+  }).filter(({ score }) => score > 0).sort((a, b) => b.score - a.score);
+
+  const selected = [];
+  let length = 0;
+  for (const { doc } of ranked) {
+    const excerpt = `${doc.title}\n${doc.body}`;
+    if (length + excerpt.length > 5000) continue;
+    selected.push(excerpt);
+    length += excerpt.length;
+    if (selected.length === 3) break;
+  }
+  return selected;
+}

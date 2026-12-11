@@ -93,8 +93,8 @@ eleventyExcludeFromCollections: true
           <li class="msg msg-bot"><span class="visually-hidden">{{ a.bot | t(lang) }}: </span>{{ a.greeting | t(lang) }}</li>
         </ol>
         <ul class="chat-suggestions" hidden>
-          {%- for q in a.suggestions | t(lang) %}
-          <li><button type="button" data-ask>{{ q }}</button></li>
+          {%- for suggestion in a.suggestions %}
+          <li><button type="button" data-ask>{{ suggestion.question | t(lang) }}</button></li>
           {%- endfor %}
         </ul>
         <form class="chat-form" hidden>

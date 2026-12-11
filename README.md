@@ -25,15 +25,78 @@ test message from each language. The dev server does not process submissions.
 
 ### "Ask about me" assistant
 
+See the [assistant architecture and diagrams](architecture/portfolio-assistant.md)
+for the content pipeline and request flow.
+
 The assistant appears directly below the intro on both language pages.
-`netlify/functions/ask.mjs` serves `/api/ask`. It sends the visitor's question
-plus the whole English profile from `src/_data/site.js` to the Gemini API, so the
-assistant only knows what the site shows. To enable it, create a free key in
-[Google AI Studio](https://aistudio.google.com/api-keys) and add it in Netlify
-as the environment variable `GEMINI_API_KEY`, then redeploy. `GEMINI_MODEL`
-optionally overrides the default free-tier model (`gemini-3.5-flash-lite`).
-Without a key, the chat shows an "offline" message and points to the contact
-form. Use `netlify dev` to try it locally.
+`netlify/functions/ask.mjs` serves `/api/ask`. Suggested questions have
+prewritten English and German answers in `src/_data/site.js`. An exact
+match (also when typed) returns the answer without calling a model.
+For other questions, Gemini remains the default
+when `ASK_PROVIDER` is unset or set to `gemini`. It sends the visitor's chat
+and the English profile from `src/_data/site.js` to Gemini. It uses
+`GEMINI_API_KEY` and defaults to `gemini-3.5-flash-lite` unless `GEMINI_MODEL`
+is set. See the [Gemini API terms](https://ai.google.dev/gemini-api/terms#use-restrictions)
+for billing requirements for public deployments.
+
+Salary questions receive a fixed refusal before either provider is called.
+Salary-related past messages are omitted from later model requests, and
+responses mentioning salary are replaced with the refusal. These checks are
+best-effort: unusual wording can bypass keyword matching, and model answers
+can still be inaccurate. They are not a guarantee against disclosure.
+
+#### Preview Cloudflare with local retrieval
+
+The Cloudflare path searches the existing local `src/_data/site.js` file.
+At function startup it builds a small bilingual keyword index, selects up to
+three excerpts (5,000 characters total) for each question, and sends those
+plus the bounded chat history to Workers AI. No hosted AI Search instance,
+vector database, upload, embedding calls, or duplicate Markdown file is needed.
+Public content updates are included on the next deployment. Unmatched questions
+receive a local no-match answer without calling the model. Keyword retrieval
+can miss paraphrases; it is not semantic search.
+
+In the git-ignored `.env` used by `netlify dev`, set:
+
+```dotenv
+ASK_PROVIDER=cloudflare
+CLOUDFLARE_ACCOUNT_ID=your-account-id
+CLOUDFLARE_AI_TOKEN=your-runtime-token
+```
+
+The [Workers AI REST endpoint](https://developers.cloudflare.com/workers-ai/get-started/rest-api/)
+requires **Workers AI: Read** and **Workers AI: Edit** on your account.
+Keep the token server-side. The model defaults to
+`@cf/meta/llama-3.1-8b-instruct-fp8-fast` by default, with at most 300 output
+tokens. To choose another [Workers AI model](https://developers.cloudflare.com/workers-ai/models/),
+set `CLOUDFLARE_AI_MODEL` to its exact model ID, for example
+`@cf/meta/llama-3.3-70b-instruct-fp8-fast`. Set it in Netlify's Functions
+environment and redeploy to change production; for local tests, set it in
+`.env` and restart `netlify dev`. The [model comparison](architecture/model-comparison.md)
+shows the speed, quality and usage trade-offs tested so far. Some models require
+paid billing or have different costs and API capabilities. No AI Search
+permissions are needed.
+
+On the **Workers Free** plan, Workers AI includes 10,000 Neurons per day and
+rejects requests once the allowance is exhausted. This function never retries
+with Gemini or a paid model. On a Workers Paid account, the same endpoint can
+incur overage charges: verify your plan in Cloudflare before enabling it.
+See [current pricing](https://developers.cloudflare.com/workers-ai/platform/pricing/).
+Netlify function hosting has its own separate account limits and costs; this
+implementation cannot guarantee that your entire website is free.
+
+To test the local site and function together, run:
+
+```sh
+npx netlify-cli dev --command "npm start -- --port=8080" --target-port 8080 --port 8888
+```
+
+Open `http://localhost:8888/` and `http://localhost:8888/de/`. Use
+`node --test test/ask.test.mjs` for mocked provider checks. Verify answers
+against the real index in both languages before setting `ASK_PROVIDER=cloudflare`
+for a live deployment. When switching providers, update the site's privacy
+disclosure for the new processor. There is no automatic call to the other
+provider on failure. Unset `ASK_PROVIDER` to go back to Gemini.
 
 # MIT License
 
