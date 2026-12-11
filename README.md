@@ -57,7 +57,8 @@ receive a local no-match answer without calling the model. Keyword retrieval
 can miss paraphrases; it is not semantic search.
 Project descriptions in `src/_data/site.js` are the shared source for the site
 and assistant. Keep important project abbreviations in the project titles so
-they can be found by keyword search.
+they can be found by keyword search. Keep experience items in most-recent-first
+order; employment questions use that order to provide a short career timeline.
 
 `portfolio-knowledge.json` is a separate export for manual Cloudflare AI Search
 upload. Run `node scripts/generate-knowledge.mjs` to regenerate it from

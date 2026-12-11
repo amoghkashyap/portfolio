@@ -209,6 +209,23 @@ test("Local retrieval finds relevant English and German portfolio facts within t
   }
 });
 
+test("Common education, language, award and leisure questions retrieve relevant facts", () => {
+  for (const [question, expected] of [
+    ["Where did he study?", /Darmstadt University[\s\S]*B\.M\.S/i],
+    ["Wo hat er studiert?", /Darmstadt University[\s\S]*B\.M\.S/i],
+    ["Welche Sprachen spricht er?", /English[\s\S]*German[\s\S]*Kannada[\s\S]*Hindi/i],
+    ["Welche Auszeichnungen hat er?", /Drones for Good/i],
+    ["Does he do sports?", /triathlon/i],
+    ["Does he play any instruments?", /violin[\s\S]*flute/i],
+    ["Which cloud providers does he know?", /AWS[\s\S]*Azure[\s\S]*Google Cloud/i],
+  ]) {
+    const excerpts = retrievePortfolio([{ role: "user", text: question }]);
+    assert.match(excerpts.join("\n"), expected, question);
+    assert.ok(excerpts.length <= 3);
+    assert.ok(excerpts.join("").length <= 5000);
+  }
+});
+
 test("Short follow-ups retrieve the previous user's topic, not assistant claims", () => {
   const excerpts = retrievePortfolio([
     { role: "user", text: "Tell me about the DBT platform" },
@@ -217,6 +234,60 @@ test("Short follow-ups retrieve the previous user's topic, not assistant claims"
   ]);
   assert.match(excerpts.join("\n"), /12 plants/);
   assert.doesNotMatch(excerpts.join("\n"), /moon landing/);
+});
+
+test("Employment questions retrieve the current and previous roles, including after unrelated questions", () => {
+  for (const messages of [
+    [{ role: "user", text: "last job?" }],
+    [
+      { role: "user", text: "is he german citizen?" },
+      { role: "assistant", text: "His citizenship is not mentioned." },
+      { role: "user", text: "last job?" },
+    ],
+    [{ role: "user", text: "What was his previous job?" }],
+    [{ role: "user", text: "Was ist seine aktuelle Stelle?" }],
+    [{ role: "user", text: "Where does he work now?" }],
+    [{ role: "user", text: "Where did he work before Volkswagen?" }],
+    [{ role: "user", text: "Was ist seine aktuelle Tätigkeit?" }],
+    [{ role: "user", text: "Wo arbeitet er derzeit?" }],
+    [{ role: "user", text: "Wo hat er vorher gearbeitet?" }],
+  ]) {
+    const excerpts = retrievePortfolio(messages).join("\n");
+    assert.match(excerpts, /Volkswagen AG[\s\S]*Solutions Architect & Product Owner/i);
+    assert.match(excerpts, /IMS Gear[\s\S]*Technology Expert/i);
+    assert.match(excerpts, /Nokia[\s\S]*R&D Engineer/i);
+  }
+});
+
+test("A specific employer question still retrieves details about that employer", () => {
+  const excerpts = retrievePortfolio([{ role: "user", text: "What did he do at Nokia?" }]);
+  assert.match(excerpts.join("\n"), /Nokia/);
+  assert.doesNotMatch(excerpts.join("\n"), /Employment history, most recent first:/);
+});
+
+test("VW is recognized as Volkswagen in a follow-up", () => {
+  const excerpts = retrievePortfolio([
+    { role: "user", text: "last job?" },
+    { role: "assistant", text: "He worked at IMS Gear." },
+    { role: "user", text: "is it not vw?" },
+  ]);
+  assert.match(excerpts.join("\n"), /Volkswagen AG/);
+});
+
+test("Cloudflare receives the employment timeline for the reported follow-up", async (t) => {
+  setEnv(t, cloudflareEnv);
+  const fetch = t.mock.method(globalThis, "fetch", async () =>
+    Response.json({ success: true, result: { response: "Employment answer." } }));
+  const res = await conversation("en", [
+    { role: "user", text: "is he german citizen?" },
+    { role: "assistant", text: "His citizenship is not mentioned." },
+    { role: "user", text: "last job?" },
+  ]);
+  assert.equal(res.status, 200);
+  const prompt = JSON.parse(fetch.mock.calls[0].arguments[1].body).messages[0].content;
+  assert.match(prompt, /Volkswagen AG: Solutions Architect & Product Owner/);
+  assert.match(prompt, /IMS Gear: Technology Expert \(Aug 2021 – Oct 2022\)/);
+  assert.match(prompt, /distinguish the current role from the most recent previous role/);
 });
 
 test("Project acronyms retrieve their corresponding project details", () => {

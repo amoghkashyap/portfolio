@@ -7,10 +7,14 @@ const GROUPS = [
   ["ai", "ki", "artificial", "intelligence"],
   ["leadership", "lead", "führung", "fuhrung", "team"],
   ["certification", "certifications", "certified", "zertifizierung", "zertifizierungen"],
-  ["hobbies", "hobby", "interests", "freizeit", "hobbys"],
+  ["hobbies", "hobby", "interests", "freizeit", "hobbys", "sports", "sport"],
+  ["education", "study", "studied", "studies", "studiert", "studieren", "ausbildung"],
+  ["languages", "sprachen", "spricht", "sprechen"],
+  ["achievements", "awards", "award", "auszeichnungen", "auszeichnung"],
   ["impact", "value", "measurable", "business", "erfolg", "geschäftswert"],
   ["speaking", "talks", "speaker", "vorträge", "vortrag", "sprecher"],
   ["database", "databases", "datenbank", "datenbanken"],
+  ["vw", "volkswagen"],
 ];
 
 function text(value, lang) {
@@ -62,13 +66,19 @@ add("Hobbies, interests, life outside work, Freizeit", { intro: site.life.intro,
 site.testimonials.items.forEach((item) => add(`Testimonial: ${item.name}`, item));
 
 const averageLength = documents.reduce((sum, doc) => sum + doc.terms.length, 0) / documents.length;
+const employmentHistory = `Employment history, most recent first:\n${site.experience.items
+  .map((job) => `${job.org}: ${text(job.role, "en")} (${text(job.dates, "en")})`)
+  .join("\n")}`;
 
 export function retrievePortfolio(messages) {
   const users = messages.filter((message) => message.role === "user");
   const latest = users.at(-1)?.text ?? "";
   const query = new Set(tokens(latest));
+  const employmentQuestion = /\b(?:jobs?|employment|employer|career|work history|stelle|stellen|arbeitgeber|werdegang)\b/i.test(latest)
+    || (/\b(?:last|previous|current|latest|now|currently|before|previously|letzte|letzter|letzten|aktuelle|aktueller|derzeit|jetzt|vorher|zuvor)\b/i.test(latest)
+      && /\b(?:role|position|work|worked|works|rolle|arbeit|arbeitet|arbeitete|gearbeitet|tätigkeit)\b/i.test(latest));
   // Short follow-ups need the previous user's subject, never model-generated facts.
-  if (query.size < 3 && users.length > 1) {
+  if (!employmentQuestion && query.size < 3 && users.length > 1) {
     tokens(users.at(-2).text).forEach((term) => query.add(term));
   }
   if (/\b(what does|who is|wer ist|was macht)\b/i.test(latest)) query.add("overview");
@@ -88,8 +98,8 @@ export function retrievePortfolio(messages) {
     return { doc, score };
   }).filter(({ score }) => score > 0).sort((a, b) => b.score - a.score);
 
-  const selected = [];
-  let length = 0;
+  const selected = employmentQuestion ? [employmentHistory] : [];
+  let length = employmentQuestion ? employmentHistory.length : 0;
   for (const { doc } of ranked) {
     const excerpt = `${doc.title}\n${doc.body}`;
     if (length + excerpt.length > 5000) continue;

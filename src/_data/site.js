@@ -168,13 +168,13 @@ export default {
         },
       },
       {
-        dates: { en: "Feb 2021 – Oct 2022", de: "Feb. 2021 – Okt. 2022" },
+        dates: { en: "Aug 2021 – Oct 2022", de: "Aug. 2021 – Okt. 2022" },
         role: { en: "Technology Expert", de: "Technology Expert" },
         org: "IMS Gear",
         place: "Donaueschingen",
         summary: {
-          en: "Joined for my master’s thesis and stayed on to run and harden the company’s public-facing applications.",
-          de: "Für die Masterarbeit eingestiegen und geblieben, um die öffentlich erreichbaren Anwendungen zu betreiben und abzusichern.",
+          en: "After my master’s thesis at IMS Gear from February to July 2021, I stayed on to run and harden the company’s public-facing applications.",
+          de: "Nach meiner Masterarbeit bei IMS Gear von Februar bis Juli 2021 blieb ich, um die öffentlich erreichbaren Anwendungen zu betreiben und abzusichern.",
         },
         highlights: {
           en: [
