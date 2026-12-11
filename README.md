@@ -25,6 +25,7 @@ test message from each language. The dev server does not process submissions.
 
 ### "Ask about me" assistant
 
+The assistant appears directly below the intro on both language pages.
 `netlify/functions/ask.mjs` serves `/api/ask`. It sends the visitor's question
 plus the whole English profile from `src/_data/site.js` to the Gemini API, so the
 assistant only knows what the site shows. To enable it, create a free key in

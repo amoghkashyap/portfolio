@@ -80,12 +80,12 @@ export default {
     },
     primary: { en: "See my work", de: "Meine Arbeit ansehen" },
     secondary: { en: "Get in touch", de: "Kontakt aufnehmen" },
-    askLink: { en: "Short on time? Ask my AI assistant", de: "Wenig Zeit? Frag meinen KI-Assistenten" },
     portraitAlt: { en: "Portrait of Amogh Kashyap", de: "Porträt von Amogh Kashyap" },
     status: {
-      en: "Open to conversations about solution architecture, platform product leadership and AI enablement.",
-      de: "Offen für Gespräche über Lösungsarchitektur, Plattform-Produktführung und KI-Enablement.",
+      en: "Solution architecture · Platform product leadership · AI enablement",
+      de: "Lösungsarchitektur · Plattform-Produktführung · KI-Enablement",
     },
+    statusLabel: { en: "Open to", de: "Offen für" },
   },
 
   metrics: [
@@ -169,7 +169,7 @@ export default {
       },
       {
         dates: { en: "Feb 2021 – Oct 2022", de: "Feb. 2021 – Okt. 2022" },
-        role: { en: "Technology Expert (after master’s thesis)", de: "Technology Expert (nach der Masterarbeit)" },
+        role: { en: "Technology Expert", de: "Technology Expert" },
         org: "IMS Gear",
         place: "Donaueschingen",
         summary: {
@@ -515,8 +515,8 @@ export default {
     kicker: { en: "Speaking & community", de: "Vorträge & Engagement" },
     title: { en: "Sharing what I learn", de: "Wissen weitergeben" },
     intro: {
-      en: "Since my Nokia years I have given talks and workshops on IoT, wireless systems and deep learning at engineering colleges and faculty development programmes. In Germany, I also took part in the first India@75 interactive session at the Consulate General of India in Frankfurt.",
-      de: "Seit meiner Zeit bei Nokia halte ich Vorträge und Workshops zu IoT, drahtlosen Systemen und Deep Learning an Ingenieurhochschulen und in Weiterbildungsprogrammen für Lehrende. In Deutschland nahm ich außerdem an der ersten interaktiven India@75-Gesprächsrunde des indischen Generalkonsulats in Frankfurt teil.",
+      en: "I give talks and workshops on IoT, wireless systems and deep learning for engineering colleges and faculty development programmes, and speak at community and diplomatic events such as India@75 at the Consulate General of India in Frankfurt.",
+      de: "Ich halte Vorträge und Workshops zu IoT, drahtlosen Systemen und Deep Learning an Ingenieurhochschulen und in Weiterbildungsprogrammen für Lehrende und spreche bei Community- und diplomatischen Veranstaltungen wie India@75 im indischen Generalkonsulat in Frankfurt.",
     },
     featured: {
       image: "h7.jpg",
@@ -525,8 +525,8 @@ export default {
       title: "Some Roads Less Travelled",
       subtitle: { en: "Inaugural India@75 interactive session · Dr. Benesh Joseph", de: "Erste interaktive India@75-Gesprächsrunde · Dr. Benesh Joseph" },
       text: {
-        en: "I joined Dr. Benesh Joseph for the first interactive session of the India@75 initiative at the Consulate General of India in Frankfurt. “Some Roads Less Travelled” explored his life journey, experiences and the choices that shaped his path.",
-        de: "Bei der ersten interaktiven Gesprächsrunde der India@75-Initiative im indischen Generalkonsulat in Frankfurt war ich mit Dr. Benesh Joseph im Gespräch. „Some Roads Less Travelled“ widmete sich seinem Lebensweg, seinen Erfahrungen und den Entscheidungen, die ihn geprägt haben.",
+        en: "Invited speaker at the inaugural interactive session of the India@75 initiative, hosted by the Consulate General of India in Frankfurt. Alongside Dr. Benesh Joseph, who spoke about his life journey, I shared my own experiences of building a career in Germany and took questions from a live audience.",
+        de: "Eingeladener Sprecher bei der ersten interaktiven Gesprächsrunde der India@75-Initiative im indischen Generalkonsulat in Frankfurt. Neben Dr. Benesh Joseph, der über seinen Lebensweg sprach, habe ich von meinem beruflichen Weg in Deutschland erzählt und Fragen aus dem Publikum beantwortet.",
       },
     },
     talks: [
@@ -722,8 +722,8 @@ export default {
       de: "Er kennt alles auf dieser Seite und nichts darüber hinaus. Er antwortet in Sekunden und sagt ehrlich, wenn er etwas nicht weiß. Gebaut mit denselben Leitplanken, die ich in Teams einbringe.",
     },
     privacy: {
-      en: "Your question is sent to Google’s Gemini API to generate the answer and may be used by Google to improve its services. Please don’t share personal data. For anything personal, use the contact form.",
-      de: "Deine Frage wird zur Beantwortung an die Gemini-API von Google gesendet und kann von Google zur Verbesserung seiner Dienste genutzt werden. Bitte teile keine personenbezogenen Daten. Für Persönliches nutze das Kontaktformular.",
+      en: "Please don’t share personal data in your questions.",
+      de: "Bitte teile in deinen Fragen keine personenbezogenen Daten.",
     },
     greeting: {
       en: "Hi! Ask me anything about Amogh’s experience, projects or skills.",

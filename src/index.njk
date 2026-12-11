@@ -67,8 +67,7 @@ eleventyExcludeFromCollections: true
           <a class="button button-primary" href="#projects">{{ c.hero.primary | t(lang) }}</a>
           <a class="button button-ghost" href="#contact">{{ c.hero.secondary | t(lang) }}</a>
         </div>
-        <p class="hero-ask"><a href="#ask">{{ c.hero.askLink | t(lang) }} <span aria-hidden="true">→</span></a></p>
-        <p class="status"><span class="status-dot" aria-hidden="true"></span>{{ c.hero.status | t(lang) }}</p>
+        <p class="status"><span class="status-label">{{ c.hero.statusLabel | t(lang) }}</span> {{ c.hero.status | t(lang) }}</p>
       </div>
       <figure class="hero-portrait">
         <img src="/images/profile_picture.png" alt="{{ c.hero.portraitAlt | t(lang) }}" loading="eager" sizes="(min-width: 60em) 22rem, 70vw" eleventy:widths="400,800,1122">
@@ -77,6 +76,34 @@ eleventyExcludeFromCollections: true
           <span>{{ c.person.location | t(lang) }}</span>
         </figcaption>
       </figure>
+    </div>
+  </section>
+
+  {%- set a = c.ask %}
+  <section class="section ask" id="ask" aria-labelledby="ask-title">
+    <div class="wrap ask-grid">
+      <div>
+        <p class="kicker">{{ a.kicker | t(lang) }}</p>
+        <h2 id="ask-title">{{ a.title | t(lang) }}</h2>
+        <p class="section-intro">{{ a.text | t(lang) }}</p>
+        <p class="ask-privacy">{{ a.privacy | t(lang) }}</p>
+      </div>
+      <div class="chat" data-chat data-lang="{{ lang }}" data-you="{{ a.you | t(lang) }}" data-bot="{{ a.bot | t(lang) }}" data-thinking="{{ a.thinking | t(lang) }}" data-err-busy="{{ a.errors.busy | t(lang) }}" data-err-unavailable="{{ a.errors.unavailable | t(lang) }}" data-err-generic="{{ a.errors.generic | t(lang) }}">
+        <ol class="chat-log" aria-live="polite" aria-label="{{ a.kicker | t(lang) }}">
+          <li class="msg msg-bot"><span class="visually-hidden">{{ a.bot | t(lang) }}: </span>{{ a.greeting | t(lang) }}</li>
+        </ol>
+        <ul class="chat-suggestions" hidden>
+          {%- for q in a.suggestions | t(lang) %}
+          <li><button type="button" data-ask>{{ q }}</button></li>
+          {%- endfor %}
+        </ul>
+        <form class="chat-form" hidden>
+          <label class="visually-hidden" for="ask-input">{{ a.label | t(lang) }}</label>
+          <input id="ask-input" name="q" maxlength="600" autocomplete="off" placeholder="{{ a.placeholder | t(lang) }}" required>
+          <button class="button button-primary" type="submit">{{ a.submit | t(lang) }}</button>
+        </form>
+        <p class="chat-noscript">{{ a.noscript | t(lang) }}</p>
+      </div>
     </div>
   </section>
 
@@ -336,34 +363,6 @@ eleventyExcludeFromCollections: true
           </figcaption>
         </figure>
         {%- endfor %}
-      </div>
-    </div>
-  </section>
-
-  {%- set a = c.ask %}
-  <section class="section ask" id="ask" aria-labelledby="ask-title">
-    <div class="wrap ask-grid">
-      <div>
-        <p class="kicker">{{ a.kicker | t(lang) }}</p>
-        <h2 id="ask-title">{{ a.title | t(lang) }}</h2>
-        <p class="section-intro">{{ a.text | t(lang) }}</p>
-        <p class="ask-privacy">{{ a.privacy | t(lang) }}</p>
-      </div>
-      <div class="chat" data-chat data-lang="{{ lang }}" data-you="{{ a.you | t(lang) }}" data-bot="{{ a.bot | t(lang) }}" data-thinking="{{ a.thinking | t(lang) }}" data-err-busy="{{ a.errors.busy | t(lang) }}" data-err-unavailable="{{ a.errors.unavailable | t(lang) }}" data-err-generic="{{ a.errors.generic | t(lang) }}">
-        <ol class="chat-log" aria-live="polite" aria-label="{{ a.kicker | t(lang) }}">
-          <li class="msg msg-bot"><span class="visually-hidden">{{ a.bot | t(lang) }}: </span>{{ a.greeting | t(lang) }}</li>
-        </ol>
-        <ul class="chat-suggestions" hidden>
-          {%- for q in a.suggestions | t(lang) %}
-          <li><button type="button" data-ask>{{ q }}</button></li>
-          {%- endfor %}
-        </ul>
-        <form class="chat-form" hidden>
-          <label class="visually-hidden" for="ask-input">{{ a.label | t(lang) }}</label>
-          <input id="ask-input" name="q" maxlength="600" autocomplete="off" placeholder="{{ a.placeholder | t(lang) }}" required>
-          <button class="button button-primary" type="submit">{{ a.submit | t(lang) }}</button>
-        </form>
-        <p class="chat-noscript">{{ a.noscript | t(lang) }}</p>
       </div>
     </div>
   </section>
