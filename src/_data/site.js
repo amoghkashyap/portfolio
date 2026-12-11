@@ -302,16 +302,16 @@ export default {
         category: "professional",
         org: "Volkswagen AG · 2024 – present",
         title: { en: "Database Technology (DBT) platform", de: "Plattform Database Technology (DBT)" },
-        summary: { en: "One cloud platform replacing three brand-specific body-shop databases for 12 plants.", de: "Eine Cloud-Plattform ersetzt drei markenspezifische Karosseriebau-Datenbanken für 12 Werke." },
+        summary: { en: "A business-critical cloud platform consolidating three brand-specific body-shop databases for 12 plants.", de: "Eine geschäftskritische Cloud-Plattform führt drei markenspezifische Karosseriebau-Datenbanken für 12 Werke zusammen." },
         tech: "AWS multi-account, Kinesis, SQS, S3, Athena, OPC UA, containers, AWS CDK, feature flags",
         body: {
           en: [
-            "Three Volkswagen Group brands each ran their own database system for body-shop engineering data. I am the Product Owner and primary technical decision-maker for consolidating them into a single cloud platform.",
+            "Three Volkswagen Group brands each ran their own database system for body-shop engineering data. As Product Owner and primary technical decision-maker, I steer the development and consolidation of these systems into a single business-critical cloud platform.",
             "The platform serves body shop engineers, quality analysts and process planners in 12 plants. I designed a secure multi-account AWS topology that separates pipeline, application and data-lake environments, and real-time telemetry from welding controllers streams in over OPC UA.",
             "To scale delivery, I designed a template-based deployment framework that lets my core team govern cloud-native environments while external developers contribute safely. Two AI modules, for quality scoring and anomaly detection, are switched on plant by plant with feature flags, so a new plant can be onboarded without downtime.",
           ],
           de: [
-            "Drei Marken des Volkswagen Konzerns betrieben jeweils ein eigenes Datenbanksystem für Karosseriebau-Daten. Als Product Owner und technischer Hauptentscheider führe ich sie zu einer Cloud-Plattform zusammen.",
+            "Drei Marken des Volkswagen Konzerns betrieben jeweils ein eigenes Datenbanksystem für Karosseriebau-Daten. Als Product Owner und technischer Hauptentscheider steuere ich die Entwicklung und Zusammenführung dieser Systeme zu einer geschäftskritischen Cloud-Plattform.",
             "Die Plattform dient Karosseriebau-Ingenieuren, Qualitätsanalysten und Prozessplanern in 12 Werken. Ich habe eine sichere Multi-Account-AWS-Topologie mit getrennten Pipeline-, Anwendungs- und Data-Lake-Umgebungen entworfen; Telemetrie von Schweißsteuerungen fließt in Echtzeit über OPC UA ein.",
             "Für skalierbare Lieferung habe ich ein vorlagenbasiertes Deployment-Framework entworfen, mit dem mein Kernteam Cloud-native Umgebungen steuert und externe Entwickler sicher beitragen können. Zwei KI-Module für Qualitätsbewertung und Anomalieerkennung werden per Feature-Flag Werk für Werk aktiviert, sodass neue Werke ohne Ausfallzeit angebunden werden.",
           ],
@@ -321,7 +321,7 @@ export default {
         id: "scb",
         category: "professional",
         org: "Volkswagen AG · 2022 – 2024",
-        title: { en: "Smart Car Body AI platform", de: "KI-Plattform Smart Car Body" },
+        title: { en: "Smart Car Body (SCB) AI platform", de: "KI-Plattform Smart Car Body (SCB)" },
         summary: { en: "€1.2M a year in business value from faster error detection in car body production.", de: "1,2 Mio. € Geschäftswert pro Jahr durch schnellere Fehlererkennung im Karosseriebau." },
         tech: "AWS, Python, Docker, microservices, ML workflows, CI/CD",
         body: {

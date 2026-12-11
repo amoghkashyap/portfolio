@@ -219,6 +219,45 @@ test("Short follow-ups retrieve the previous user's topic, not assistant claims"
   assert.doesNotMatch(excerpts.join("\n"), /moon landing/);
 });
 
+test("Project acronyms retrieve their corresponding project details", () => {
+  for (const [question, expected] of [
+    ["What is Amogh's experience with dbt?", /Database Technology \(DBT\) platform[\s\S]*primary technical decision-maker/i],
+    ["Tell me about SCB", /Smart Car Body \(SCB\) AI platform[\s\S]*1\.2M/i],
+    ["Was hat Amogh bei dbt gemacht?", /Database Technology \(DBT\) platform[\s\S]*12 plants/i],
+    ["Was ist SCB?", /Smart Car Body \(SCB\) AI platform[\s\S]*Product Owner/i],
+  ]) {
+    const excerpts = retrievePortfolio([{ role: "user", text: question }]);
+    assert.match(excerpts.join("\n"), expected, question);
+  }
+});
+
+test("Project acronyms and facts reach the Cloudflare model", async (t) => {
+  setEnv(t, cloudflareEnv);
+  const fetch = t.mock.method(globalThis, "fetch", async () =>
+    Response.json({ success: true, result: { response: "Project answer." } }));
+  for (const [text, expected] of [
+    ["What is Amogh's experience with dbt?", /Database Technology \(DBT\) platform[\s\S]*primary technical decision-maker/i],
+    ["Tell me about SCB", /Smart Car Body \(SCB\) AI platform[\s\S]*1\.2M/i],
+  ]) {
+    const callsBefore = fetch.mock.callCount();
+    const res = await question("en", text);
+    assert.equal(res.status, 200);
+    assert.equal(fetch.mock.callCount(), callsBefore + 1, text);
+    const body = JSON.parse(fetch.mock.calls.at(-1).arguments[1].body);
+    assert.match(body.messages[0].content, expected, text);
+    assert.match(body.messages[0].content, /DBT means Database Technology and SCB means Smart Car Body/);
+  }
+});
+
+test("A short project follow-up keeps the DBT context", () => {
+  const excerpts = retrievePortfolio([
+    { role: "user", text: "Tell me about dbt" },
+    { role: "assistant", text: "DBT is a Volkswagen platform." },
+    { role: "user", text: "What was his role?" },
+  ]);
+  assert.match(excerpts.join("\n"), /Database Technology \(DBT\) platform[\s\S]*primary technical decision-maker/i);
+});
+
 test("Database follow-up retrieves named database skills", () => {
   const excerpts = retrievePortfolio([
     { role: "user", text: "has he worked with databases?" },

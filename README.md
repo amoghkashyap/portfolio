@@ -55,6 +55,15 @@ vector database, upload, embedding calls, or duplicate Markdown file is needed.
 Public content updates are included on the next deployment. Unmatched questions
 receive a local no-match answer without calling the model. Keyword retrieval
 can miss paraphrases; it is not semantic search.
+Project descriptions in `src/_data/site.js` are the shared source for the site
+and assistant. Keep important project abbreviations in the project titles so
+they can be found by keyword search.
+
+`portfolio-knowledge.json` is a separate export for manual Cloudflare AI Search
+upload. Run `node scripts/generate-knowledge.mjs` to regenerate it from
+`src/_data/site.js` and `portfolio-cv.md`, review its contents for information
+approved for external sharing, then upload it again. The existing chat does not
+search this export unless a Cloudflare AI Search integration is added.
 
 In the git-ignored `.env` used by `netlify dev`, set:
 
