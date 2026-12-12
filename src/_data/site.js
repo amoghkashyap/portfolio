@@ -11,7 +11,7 @@ export default {
     location: { en: "Wolfsburg, Germany", de: "Wolfsburg, Deutschland" },
     socials: [
       { label: "LinkedIn", href: "https://www.linkedin.com/in/amoghhkashyap/" },
-      { label: "XING", href: "https://www.xing.com/profile/AmoghKashyap" },
+      { label: "XING", href: "https://www.xing.com/profile/AmoghHarishanand_Kashyap/web_profiles?nwt_nav=profile_icon" },
     ],
   },
 
