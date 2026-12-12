@@ -295,7 +295,7 @@ eleventyExcludeFromCollections: true
           <h3 id="ach-title">{{ c.credentials.achievementsTitle | t(lang) }}</h3>
           <ul class="plain">
             {%- for a in c.credentials.achievements %}
-            <li><span class="tag">{{ a.year }}</span>{{ a.text | t(lang) }}</li>
+            <li><span class="tag">{{ a.org }}</span>{{ a.text | t(lang) }}</li>
             {%- endfor %}
           </ul>
         </section>
