@@ -525,109 +525,53 @@
       "skills": [
         {
           "group": {
-            "en": "Cloud & IaC",
-            "de": "Cloud & IaC"
+            "en": "Cloud & AWS services",
+            "de": "Cloud & AWS-Dienste"
           },
           "items": [
             "AWS",
-            "AWS CDK",
-            "CloudFormation",
-            "Terraform",
             "Azure",
-            "Google Cloud"
-          ]
-        },
-        {
-          "group": {
-            "en": "AWS services",
-            "de": "AWS-Dienste"
-          },
-          "items": [
-            "VPC",
+            "GCP (Google Cloud)",
+            "SageMaker",
+            "Bedrock",
+            "Glue",
             "EC2",
             "ECS Fargate",
             "EKS",
             "Lambda",
             "S3",
+            "VPC",
             "IAM",
-            "CloudWatch",
-            "CloudTrail",
-            "Athena",
+            "KMS",
+            "Secrets Manager",
+            "Step Functions",
+            "SNS",
+            "SQS",
             "Kinesis",
-            "SQS"
+            "Athena",
+            "CloudWatch",
+            "CloudTrail"
           ]
         },
         {
           "group": {
-            "en": "Architecture",
-            "de": "Architektur"
+            "en": "Architecture & AI",
+            "de": "Architektur & KI"
           },
           "items": [
             "Solution Architecture",
+            "Platform Engineering",
+            "ML Training Pipelines",
+            "AI Deployment",
             "Multi-Account Architecture",
             "Cloud Governance",
             "Microservices",
+            "Serverless",
             "Event-Driven Architecture",
-            "Serverless"
-          ]
-        },
-        {
-          "group": {
-            "en": "Data & streaming",
-            "de": "Daten & Streaming"
-          },
-          "items": [
-            "Kinesis",
-            "Lambda",
-            "SQS",
-            "S3",
-            "Athena",
-            "Kafka"
-          ]
-        },
-        {
-          "group": {
-            "en": "Databases",
-            "de": "Datenbanken"
-          },
-          "items": [
-            "MongoDB",
-            "MySQL",
-            "NoSQL",
-            "Wide-column databases"
-          ]
-        },
-        {
-          "group": {
-            "en": "Caching",
-            "de": "Caching"
-          },
-          "items": [
-            "Redis",
-            "Memcache"
-          ]
-        },
-        {
-          "group": {
-            "en": "Delivery",
-            "de": "Delivery"
-          },
-          "items": [
-            "Git",
-            "CI/CD",
-            "CodePipeline",
-            "Jenkins",
-            "Docker",
-            "Kubernetes",
-            "SonarQube"
-          ]
-        },
-        {
-          "group": {
-            "en": "AI enablement",
-            "de": "KI-Enablement"
-          },
-          "items": [
+            "Distributed Systems",
+            "High Availability",
+            "Disaster Recovery",
+            "ADRs",
             "AI guardrails",
             "Agent skills",
             "Plugin development",
@@ -636,15 +580,59 @@
         },
         {
           "group": {
-            "en": "Integration & IoT",
-            "de": "Integration & IoT"
+            "en": "Infrastructure & DevOps",
+            "de": "Infrastruktur & DevOps"
           },
           "items": [
+            "AWS CDK",
+            "CloudFormation",
+            "Terraform",
+            "Docker",
+            "Kubernetes",
+            "Jenkins",
+            "GitLab CI",
+            "CodePipeline",
+            "CodeBuild",
+            "CI/CD",
+            "Git",
+            "AWS Cost Optimization",
+            "SLIs/SLOs/SLAs"
+          ]
+        },
+        {
+          "group": {
+            "en": "Programming & scripting",
+            "de": "Programmierung & Skripting"
+          },
+          "items": [
+            "Python",
+            "C#",
+            "Go",
+            "Java",
+            "C++",
+            "JavaScript",
+            "Bash",
+            "Node.js"
+          ]
+        },
+        {
+          "group": {
+            "en": "Integration, data & databases",
+            "de": "Integration, Daten & Datenbanken"
+          },
+          "items": [
+            "Kafka",
             "MQTT",
             "OPC UA",
             "REST",
             "gRPC",
             "GraphQL",
+            "MongoDB",
+            "MySQL",
+            "Redis",
+            "Memcached (Memcache)",
+            "NoSQL",
+            "Wide-column databases",
             "WebSockets",
             "ESP32",
             "Raspberry Pi"
@@ -652,29 +640,19 @@
         },
         {
           "group": {
-            "en": "Languages",
-            "de": "Programmiersprachen"
+            "en": "Tools",
+            "de": "Werkzeuge"
           },
           "items": [
-            "Python",
-            "C#",
-            "Go",
-            "Node.js",
-            "Java",
-            "C++"
-          ]
-        },
-        {
-          "group": {
-            "en": "Ways of working",
-            "de": "Arbeitsweise"
-          },
-          "items": [
-            "Scrum",
-            "PI planning",
             "Jira",
             "Confluence",
-            "UML"
+            "SonarQube",
+            "Grafana",
+            "NGINX",
+            "Postman",
+            "UML",
+            "Scrum",
+            "PI planning"
           ]
         }
       ]

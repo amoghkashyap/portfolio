@@ -104,6 +104,10 @@ export function retrievePortfolio(messages) {
   const leadershipCareer = isLeadershipQuestion && !/\b(?:dbt|scb)\b/i.test(subject)
     ? documents.find((doc) => doc.title === `Career: ${(specifiedEmployer ?? site.experience.items[0]).org}`)
     : undefined;
+  const followUpEmployer = shortFollowUp && /\b(?:vw|volkswagen)\b/i.test(latest)
+    ? documents.find((doc) => doc.title === "Career: Volkswagen AG")
+    : undefined;
+  const selectedCareer = leadershipCareer ?? followUpEmployer;
 
   const ranked = documents.filter((doc) => doc.title !== ELIGIBILITY_TITLE || eligibilityQuestion).map((doc) => {
     let score = 0;
@@ -119,15 +123,15 @@ export function retrievePortfolio(messages) {
 
   const selected = employmentQuestion ? [employmentHistory] : [];
   let length = employmentQuestion ? employmentHistory.length : 0;
-  if (leadershipCareer) {
-    const excerpt = `${leadershipCareer.title}\n${leadershipCareer.body}`;
+  if (selectedCareer) {
+    const excerpt = `${selectedCareer.title}\n${selectedCareer.body}`;
     if (length + excerpt.length <= 5000) {
       selected.push(excerpt);
       length += excerpt.length;
     }
   }
   for (const { doc } of ranked) {
-    if (doc === leadershipCareer) continue;
+    if (doc === selectedCareer) continue;
     const excerpt = `${doc.title}\n${doc.body}`;
     if (length + excerpt.length > 5000) continue;
     selected.push(excerpt);

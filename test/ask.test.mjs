@@ -471,6 +471,17 @@ test("Database and AWS skills questions retrieve the relevant toolbox entries", 
   }
 });
 
+test("Newly listed cloud, DevOps, programming and tools skills reach retrieval", () => {
+  for (const [question, expected] of [
+    ["Does Amogh know Amazon Bedrock and SageMaker?", /Bedrock[\s\S]*SageMaker|SageMaker[\s\S]*Bedrock/i],
+    ["Does he use GitLab CI and CodeBuild?", /GitLab CI[\s\S]*CodeBuild|CodeBuild[\s\S]*GitLab CI/i],
+    ["Does he know JavaScript and Bash?", /JavaScript[\s\S]*Bash|Bash[\s\S]*JavaScript/i],
+    ["Does he use Grafana and NGINX?", /Grafana[\s\S]*NGINX|NGINX[\s\S]*Grafana/i],
+  ]) {
+    assert.match(retrievePortfolio([{ role: "user", text: question }]).join("\n"), expected, question);
+  }
+});
+
 test("Database follow-up sends the database skills to Cloudflare", async (t) => {
   setEnv(t, cloudflareEnv);
   const fetch = t.mock.method(globalThis, "fetch", async () =>
