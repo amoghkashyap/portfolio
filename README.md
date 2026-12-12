@@ -7,10 +7,27 @@
 The site is built with [Eleventy](https://www.11ty.dev/) (Node 20+).
 
 ```sh
+cd /path/to/portfolio
 npm install
-npm start        # dev server with live reload
-npm run build    # writes the site to _site/
+npm start
 ```
+
+Open `http://localhost:8080/` for English or `http://localhost:8080/de/` for
+German. This preview supports live reload but does not run the chat function
+or process Netlify Forms. Press `Ctrl+C` to stop it.
+
+To preview the site **with the chat function**, configure `.env` as described
+below, then run:
+
+```sh
+npx netlify-cli dev --command "npm start -- --port=8080" --target-port 8080 --port 8888
+```
+
+Open `http://localhost:8888/` or `http://localhost:8888/de/`. This command
+requires the Netlify CLI; `npx` may prompt to download it. Chat requests use
+the configured provider and may incur usage charges.
+
+For a production build, run `npm run build`; output is written to `_site/`.
 
 All English and German copy lives in `src/_data/site.js`. A value is either a
 shared string or an `{ en, de }` pair. `src/index.njk` renders `/` (English)
@@ -55,6 +72,11 @@ vector database, upload, embedding calls, or duplicate Markdown file is needed.
 Public content updates are included on the next deployment. Unmatched questions
 receive a local no-match answer without calling the model. Keyword retrieval
 can miss paraphrases; it is not semantic search.
+Publication and DOI search terms include common English and German variants.
+Chat-only citizenship and work-eligibility facts are stored separately in
+`netlify/lib/assistant-facts.mjs`; they are not rendered on the website or
+included in the manual AI Search export. They can still be disclosed through
+the public chat and are visible to anyone with access to the repository.
 Project descriptions in `src/_data/site.js` are the shared source for the site
 and assistant. Keep important project abbreviations in the project titles so
 they can be found by keyword search. Keep experience items in most-recent-first

@@ -1,0 +1,1 @@
+export const workEligibility = "Amogh is a German citizen. He does not need a work permit to work in Germany. As an EU citizen, he generally does not need a work permit to work in other EU countries; local registration and professional requirements may still apply. His work authorization outside the EU is not established.";

@@ -1,6 +1,8 @@
 import site from "../../src/_data/site.js";
+import { workEligibility } from "./assistant-facts.mjs";
 
 const OMIT = new Set(["image", "detailImage", "photos", "gallery", "alt", "imageAlt", "portraitAlt", "href", "verify", "id", "category"]);
+const ELIGIBILITY_TITLE = "Citizenship, nationality, work permit, visa, sponsorship, work authorization, right to work, Staatsangehörigkeit, Arbeitserlaubnis";
 const STOP = new Set("a an and are as at be can do does for from has have he his how i in is it know knows me of on or tell that the this to was what when where which who with you about amogh kashyap der die das ein eine einer und ist sind wie was wer wo von im in mit für über er seine seinen hat haben kennt mir mich kann".split(" "));
 const GROUPS = [
   ["overview", "background", "experience", "erfahrung", "werdegang"],
@@ -11,10 +13,12 @@ const GROUPS = [
   ["education", "study", "studied", "studies", "studiert", "studieren", "ausbildung"],
   ["languages", "sprachen", "spricht", "sprechen"],
   ["achievements", "awards", "award", "auszeichnungen", "auszeichnung"],
+  ["publication", "publications", "published", "paper", "papers", "article", "articles", "doi", "dois", "publikation", "publikationen", "veröffentlichung", "veröffentlichungen", "veroeffentlichung", "veroeffentlichungen"],
   ["impact", "value", "measurable", "business", "erfolg", "geschäftswert"],
   ["speaking", "talks", "speaker", "vorträge", "vortrag", "sprecher"],
   ["database", "databases", "datenbank", "datenbanken"],
   ["vw", "volkswagen"],
+  ["citizen", "citizenship", "nationality", "nationalität", "staatsangehörigkeit", "staatsangehoerigkeit", "staatsbürger", "staatsbuerger", "visa", "visum", "sponsorship", "sponsor", "permit", "permits", "arbeitserlaubnis", "arbeitsgenehmigung"],
 ];
 
 function text(value, lang) {
@@ -52,6 +56,7 @@ function add(title, value) {
 }
 
 add("Overview: current work, experience, background, career, beruflicher Werdegang", { currentRole: site.hero.eyebrow, description: site.meta.description, introduction: site.hero.lede });
+add(ELIGIBILITY_TITLE, workEligibility);
 site.about.paragraphs.en.forEach((paragraph, i) => add("About: architecture, AI delivery", { en: paragraph, de: site.about.paragraphs.de[i] }));
 site.experience.items.forEach((job) => add(`Career: ${job.org}`, job));
 site.projects.items.forEach((project) => add(`Project: ${text(project.title, "en")}`, project));
@@ -90,6 +95,9 @@ export function retrievePortfolio(messages) {
   const isLeadershipQuestion = ["leadership", "lead", "led", "leading", "führung", "fuhrung", "geleitet"]
     .some((term) => query.has(term));
   const subject = `${latest} ${shortFollowUp ? users.at(-2).text : ""}`.toLocaleLowerCase();
+  const eligibilityQuestion = /\b(?:citizen|citizenship|nationality|visa|visum|permit|permits|sponsorship|sponsor|work authorization|work authorisation|right to work|eligible to work|arbeitserlaubnis|arbeitsgenehmigung|staatsangehörigkeit|staatsangehoerigkeit|staatsbürger|staatsbuerger)\b/i.test(subject)
+    || /\b(?:is he|is amogh)\s+(?:a\s+)?german\b/i.test(subject)
+    || (/\b(?:work|arbeiten|arbeitet)\b/i.test(subject) && /\b(?:germany|deutschland|eu|european union)\b/i.test(subject));
   const specifiedEmployer = site.experience.items.find((job) =>
     subject.includes(job.org.toLocaleLowerCase()) ||
     (job.org === "Volkswagen AG" && /\b(?:vw|volkswagen)\b/i.test(subject)));
@@ -97,7 +105,7 @@ export function retrievePortfolio(messages) {
     ? documents.find((doc) => doc.title === `Career: ${(specifiedEmployer ?? site.experience.items[0]).org}`)
     : undefined;
 
-  const ranked = documents.map((doc) => {
+  const ranked = documents.filter((doc) => doc.title !== ELIGIBILITY_TITLE || eligibilityQuestion).map((doc) => {
     let score = 0;
     for (const term of query) {
       const frequency = doc.terms.filter((word) => word === term).length;

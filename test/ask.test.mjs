@@ -145,6 +145,47 @@ test("Cloudflare retrieves and answers in one call without uploading the profile
   assert.equal(body.ai_search_options, undefined);
 });
 
+test("Citizenship and work-permit questions retrieve chat-only eligibility facts", () => {
+  for (const messages of [
+    [{ role: "user", text: "Is he a German citizen?" }],
+    [{ role: "user", text: "Does he need a work permit in Germany?" }],
+    [{ role: "user", text: "Can he work in the EU without sponsorship?" }],
+    [{ role: "user", text: "Braucht er eine Arbeitserlaubnis?" }],
+    [{ role: "user", text: "Hat er eine deutsche Staatsangehörigkeit?" }],
+    [
+      { role: "user", text: "Does he need a German work permit?" },
+      { role: "assistant", text: "No." },
+      { role: "user", text: "What about the UK?" },
+    ],
+  ]) {
+    const context = retrievePortfolio(messages).join("\n");
+    assert.match(context, /Amogh is a German citizen/);
+    assert.match(context, /generally does not need a work permit to work in other EU countries/);
+    assert.match(context, /work authorization outside the EU is not established/);
+  }
+  for (const text of ["Does he speak German?", "Where does he work?"]) {
+    assert.doesNotMatch(retrievePortfolio([{ role: "user", text }]).join("\n"), /Amogh is a German citizen/);
+  }
+});
+
+test("Both providers receive work eligibility without assuming authorization outside the EU", async (t) => {
+  setEnv(t, { ...cloudflareEnv, GEMINI_API_KEY: "test-gemini-key" });
+  const fetch = t.mock.method(globalThis, "fetch");
+  for (const provider of ["cloudflare", "gemini"]) {
+    process.env.ASK_PROVIDER = provider;
+    fetch.mock.mockImplementation(async () => Response.json(provider === "gemini"
+      ? { candidates: [{ content: { parts: [{ text: "Eligibility answer." }] } }] }
+      : { success: true, result: { response: "Eligibility answer." } }));
+    const res = await question("en", "Does he need a work permit in Germany?");
+    assert.equal(res.status, 200);
+    const body = JSON.parse(fetch.mock.calls.at(-1).arguments[1].body);
+    const prompt = provider === "gemini" ? body.system_instruction.parts[0].text : body.messages[0].content;
+    assert.match(prompt, /Amogh is a German citizen/);
+    assert.match(prompt, /does not need a work permit to work in Germany/);
+    assert.match(prompt, /Do not infer work authorization outside the EU/i);
+  }
+});
+
 test("Cloudflare uses the configured model and rejects invalid model IDs", async (t) => {
   setEnv(t, { ...cloudflareEnv, CLOUDFLARE_AI_MODEL: "@cf/meta/llama-3.3-70b-instruct-fp8-fast" });
   const fetch = t.mock.method(globalThis, "fetch", async () =>
@@ -224,6 +265,41 @@ test("Common education, language, award and leisure questions retrieve relevant 
     assert.ok(excerpts.length <= 3);
     assert.ok(excerpts.join("").length <= 5000);
   }
+});
+
+test("Publication and DOI questions retrieve both publications", () => {
+  for (const messages of [
+    [{ role: "user", text: "Has Amogh published any papers?" }],
+    [{ role: "user", text: "Tell me about his articles" }],
+    [{ role: "user", text: "What are his DOIs?" }],
+    [{ role: "user", text: "Welche Veröffentlichungen hat er?" }],
+    [{ role: "user", text: "Welche Publikationen hat er?" }],
+    [
+      { role: "user", text: "What publications does he have?" },
+      { role: "assistant", text: "I don't know." },
+      { role: "user", text: "What are the DOIs?" },
+    ],
+  ]) {
+    const excerpts = retrievePortfolio(messages);
+    const context = excerpts.join("\n");
+    for (const publication of site.credentials.publications) {
+      assert.ok(context.includes(publication.doi), `${messages.at(-1).text}: ${publication.doi}`);
+    }
+    assert.ok(excerpts.length <= 3);
+    assert.ok(context.length <= 5020);
+  }
+});
+
+test("Publication questions send both DOIs and visitor-friendly instructions to Cloudflare", async (t) => {
+  setEnv(t, cloudflareEnv);
+  const fetch = t.mock.method(globalThis, "fetch", async () =>
+    Response.json({ success: true, result: { response: "Publication answer." } }));
+  const res = await question("en", "Has Amogh published any papers?");
+  assert.equal(res.status, 200);
+  assert.equal(fetch.mock.callCount(), 1);
+  const prompt = JSON.parse(fetch.mock.calls[0].arguments[1].body).messages[0].content;
+  for (const publication of site.credentials.publications) assert.ok(prompt.includes(publication.doi));
+  assert.match(prompt, /do not refer to excerpts/i);
 });
 
 test("General leadership questions include Volkswagen cross-vendor team experience", () => {

@@ -542,10 +542,10 @@ export default {
         date: { en: "18 June 2019", de: "18. Juni 2019" },
         image: "pic32.jpg",
         detailImage: "pic37.jpg",
-        alt: { en: "Letter of appreciation from B.M.S College of Engineering for the Cellular IoT talk", de: "Dankschreiben des B.M.S College of Engineering für den Vortrag zu Cellular IoT" },
+        alt: { en: "Recognition from B.M.S College of Engineering for the Cellular IoT talk", de: "Anerkennung des B.M.S College of Engineering für den Vortrag zu Cellular IoT" },
         text: {
-          en: "A talk for students of my own alma mater on cellular IoT technologies, recognised with a letter of appreciation from the Head of the Department.",
-          de: "Ein Vortrag für Studierende meiner eigenen Hochschule über Cellular-IoT-Technologien, gewürdigt mit einem Dankschreiben der Fachbereichsleitung.",
+          en: "A talk for students of my own alma mater on cellular IoT technologies, recognised by the Head of the Department.",
+          de: "Ein Vortrag für Studierende meiner eigenen Hochschule über Cellular-IoT-Technologien, gewürdigt von der Fachbereichsleitung.",
         },
       },
       {
@@ -556,10 +556,10 @@ export default {
         date: { en: "August 2018", de: "August 2018" },
         image: "pic33.jpg",
         detailImage: "pic34.jpg",
-        alt: { en: "Thank-you letter from Dayananda Sagar College of Engineering", de: "Dankschreiben des Dayananda Sagar College of Engineering" },
+        alt: { en: "Recognition from Dayananda Sagar College of Engineering", de: "Anerkennung des Dayananda Sagar College of Engineering" },
         text: {
-          en: "A session in the six-day faculty development programme “IoT & its Applications” (4–9 August 2018), for which the department sent a formal thank-you letter.",
-          de: "Ein Beitrag im sechstägigen Weiterbildungsprogramm für Lehrende „IoT & its Applications“ (4.–9. August 2018), für den der Fachbereich ein offizielles Dankschreiben schickte.",
+          en: "A session in the six-day faculty development programme “IoT & its Applications”, recognised by the department.",
+          de: "Ein Beitrag im sechstägigen Weiterbildungsprogramm für Lehrende „IoT & its Applications“, gewürdigt vom Fachbereich.",
         },
       },
       {
@@ -572,8 +572,8 @@ export default {
         detailImage: "pic22.jpg",
         alt: { en: "Certificate of recognition from FISAT for the talk Introduction to IoT", de: "Anerkennungsurkunde des FISAT für den Vortrag „Introduction to IoT“" },
         text: {
-          en: "Invited talk in the five-day faculty development programme “Robotics and IoT – A Promise to the Modern Era” (16–20 July 2018), recognised with a certificate.",
-          de: "Eingeladener Vortrag im fünftägigen Weiterbildungsprogramm für Lehrende „Robotics and IoT – A Promise to the Modern Era“ (16.–20. Juli 2018), gewürdigt mit einer Urkunde.",
+          en: "Invited talk in the five-day faculty development programme “Robotics and IoT – A Promise to the Modern Era”, recognised with a certificate.",
+          de: "Eingeladener Vortrag im fünftägigen Weiterbildungsprogramm für Lehrende „Robotics and IoT – A Promise to the Modern Era“, gewürdigt mit einer Urkunde.",
         },
       },
       {
@@ -672,7 +672,7 @@ export default {
       caption: { en: "Finishing an IRONMAN 5150 triathlon.", de: "Im Ziel eines IRONMAN-5150-Triathlons." },
     },
     gallery: [
-      { image: "h1.jpg", alt: { en: "Amogh playing the violin", de: "Amogh spielt Geige" }, caption: { en: "Violin", de: "Geige" } },
+      { image: "h1.jpg", alt: { en: "Amogh playing the violin", de: "Amogh spielt Geige" }, caption: { en: "Violin performance", de: "Geigenauftritt" } },
       { image: "h2.jpg", alt: { en: "Amogh playing the flute", de: "Amogh spielt Flöte" }, caption: { en: "Flute", de: "Flöte" } },
       { image: "h4.jpg", alt: { en: "Amogh performing on the flute", de: "Amogh tritt mit der Flöte auf" }, caption: { en: "Flute performance", de: "Flötenauftritt" } },
       { image: "h3.jpg", alt: { en: "Amogh playing football", de: "Amogh spielt Fußball" }, caption: { en: "Football", de: "Fußball" } },

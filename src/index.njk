@@ -267,7 +267,7 @@ eleventyExcludeFromCollections: true
             <span class="visually-hidden">{{ ui.viewDocument | t(lang) }}: {{ tk.title | t(lang) }}</span>
           </button>
           <div class="talk-body">
-            <p class="card-org">{{ tk.kind | t(lang) }}{% if tk.date %} · {{ tk.date | t(lang) }}{% endif %}</p>
+            <p class="card-org">{{ tk.kind | t(lang) }}</p>
             <h3>{{ tk.title | t(lang) }}</h3>
             {%- if tk.venue %}<p class="talk-venue">{{ tk.venue | t(lang) }}</p>{% endif %}
             <p>{{ tk.text | t(lang) }}</p>
@@ -443,7 +443,7 @@ eleventyExcludeFromCollections: true
 <dialog id="dlg-{{ tk.id }}" class="modal" aria-labelledby="dlg-{{ tk.id }}-title">
   <div class="modal-inner">
     <button class="modal-close" type="button" commandfor="dlg-{{ tk.id }}" command="close" data-close>{{ ui.close | t(lang) }} <span aria-hidden="true">×</span></button>
-    <p class="card-org">{{ tk.kind | t(lang) }}{% if tk.date %} · {{ tk.date | t(lang) }}{% endif %}</p>
+    <p class="card-org">{{ tk.kind | t(lang) }}</p>
     <h2 id="dlg-{{ tk.id }}-title">{{ tk.title | t(lang) }}</h2>
     {%- if tk.venue %}<p class="talk-venue">{{ tk.venue | t(lang) }}</p>{% endif %}
     <img class="modal-img" src="/images/{{ tk.detailImage }}" alt="{{ tk.alt | t(lang) }}" sizes="(min-width: 50em) 46rem, 90vw" eleventy:widths="600,1200,1800">
