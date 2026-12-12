@@ -786,25 +786,28 @@
         },
         {
           "id": "thesis",
-          "category": "academic",
-          "org": "IMS Gear · 2021",
+          "category": "professional academic",
+          "org": "IMS Gear · 2021 – 2022",
           "title": {
-            "en": "IoT test bench for actuator health",
-            "de": "IoT-Prüfstand für den Aktuatorzustand"
+            "en": "Production applications & IoT condition monitoring",
+            "de": "Produktionsanwendungen & IoT-Zustandsüberwachung"
           },
           "summary": {
-            "en": "A €20 custom board replacing a €30,000 test bench.",
-            "de": "Eine eigene Platine für 20 € ersetzt einen Prüfstand für 30.000 €."
+            "en": "Production application deployment and security, following an IoT condition-monitoring master’s thesis.",
+            "de": "Bereitstellung und Absicherung von Produktionsanwendungen nach einer Masterarbeit zur IoT-Zustandsüberwachung."
           },
-          "tech": "ESP32, Hall-effect sensors, KiCad, MQTT, HTTP, Docker, microservices",
           "body": {
             "en": [
-              "My master’s thesis at IMS Gear asked whether a cheap IoT device could do the job of an expensive test bench. I designed a custom PCB with an ESP32 and Hall-effect sensors that detects faulty parts and monitors actuator condition through frequency analysis of the current signal.",
-              "Behind it I built a cloud platform of containerised microservices for device management, storage, heartbeat monitoring and dashboards, with devices talking to the cloud over MQTT and HTTP. The cost of a test station fell from €30,000 to €20."
+              "As a Technology Expert at IMS Gear from August 2021 to October 2022, I managed the deployment, maintenance and security hardening of publicly accessible applications on company infrastructure.",
+              "I improved system stability, proposed analytics-as-a-service platform capabilities, and conducted technical interviews and candidate evaluations for engineering interns.",
+              "Earlier, for my master’s thesis from February to July 2021, I developed an IoT-based condition-monitoring platform to detect faulty parts and monitor actuator health through frequency analysis of current signals.",
+              "I designed a custom ESP32-based PCB with Hall-effect sensors using KiCad, reducing test bench costs from €30,000 to €20 (99.9%). The cloud platform used Docker-containerised microservices for device management, data storage, heartbeat monitoring and dashboards, with MQTT and HTTP for device-to-cloud communication."
             ],
             "de": [
-              "In meiner Masterarbeit bei IMS Gear ging es um die Frage, ob ein günstiges IoT-Gerät die Aufgabe eines teuren Prüfstands übernehmen kann. Ich habe eine eigene Platine mit ESP32 und Hall-Sensoren entworfen, die über eine Frequenzanalyse des Stromsignals fehlerhafte Teile erkennt und den Zustand von Aktuatoren überwacht.",
-              "Dahinter habe ich eine Cloud-Plattform aus containerisierten Microservices für Geräteverwaltung, Speicherung, Heartbeat-Überwachung und Dashboards gebaut; die Geräte kommunizieren über MQTT und HTTP. Die Kosten pro Prüfplatz sanken von 30.000 € auf 20 €."
+              "Als Technology Expert bei IMS Gear von August 2021 bis Oktober 2022 verantwortete ich die Bereitstellung, Wartung und Absicherung öffentlich erreichbarer Anwendungen auf der Unternehmensinfrastruktur.",
+              "Ich verbesserte die Systemstabilität, schlug Funktionen für eine Analytics-as-a-Service-Plattform vor und führte technische Bewerbungsgespräche sowie Kandidatenbewertungen für Ingenieurspraktika durch.",
+              "Zuvor entwickelte ich für meine Masterarbeit von Februar bis Juli 2021 eine IoT-basierte Plattform zur Zustandsüberwachung, die fehlerhafte Teile erkennt und den Zustand von Aktuatoren durch Frequenzanalyse von Stromsignalen überwacht.",
+              "Ich entwarf mit KiCad eine eigene ESP32-basierte Platine mit Hall-Sensoren und senkte damit die Prüfstandskosten von 30.000 € auf 20 € (99,9 %). Die Cloud-Plattform nutzte Docker-containerisierte Microservices für Geräteverwaltung, Datenspeicherung, Heartbeat-Überwachung und Dashboards sowie MQTT und HTTP für die Gerätekommunikation."
             ]
           }
         },

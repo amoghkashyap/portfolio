@@ -38,7 +38,7 @@
       filterButtons.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
       let shown = 0;
       cards.forEach((card) => {
-        const match = f === "all" || card.dataset.category === f;
+        const match = f === "all" || card.dataset.category.split(/\s+/).includes(f);
         card.hidden = !match;
         if (match) { shown++; card.classList.add("is-visible"); }
       });
