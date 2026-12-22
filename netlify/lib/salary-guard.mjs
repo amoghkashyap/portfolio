@@ -8,7 +8,7 @@ function normalize(text) {
 }
 
 export function mentionsSalary(text) {
-  const normalized = normalize(text);
+  const normalized = normalize(text).replace(/\bearned\s+(?:(?:his|her|their|a|an)\s+)?(?:master(?:['’]s)?|bachelor(?:['’]s)?|doctorate)\b/gu, (phrase) => phrase.replace("earned", "obtained"));
   return SALARY_TERMS.test(normalized) || INDIRECT_SALARY.test(normalized) || SALARY_AMOUNT.test(normalized);
 }
 

@@ -75,9 +75,19 @@ const employmentHistory = `Employment history, most recent first:\n${site.experi
   .map((job) => `${job.org}: ${text(job.role, "en")} (${text(job.dates, "en")})`)
   .join("\n")}`;
 
+function overallExperienceQuestion(question) {
+  return /\bhow (?:many years|much) (?:of )?(?:professional |work |engineering )?experience\b/i.test(question)
+    || /\b(?:wie viele|wie viel|wieviel)\b.*\b(?:berufserfahrung|arbeitserfahrung|erfahrung)\b/i.test(question);
+}
+
 export function retrievePortfolio(messages) {
   const users = messages.filter((message) => message.role === "user");
   const latest = users.at(-1)?.text ?? "";
+  const correction = /\b(?:you said|you mentioned|you wrote|du hast|sie haben)\b.*\b(?:earlier|before|zuvor|vorher|gesagt|erwähnt)\b/i.test(latest);
+  if (overallExperienceQuestion(latest) || (correction && overallExperienceQuestion(users.at(-2)?.text ?? ""))) {
+    const overview = documents.find((doc) => doc.title.startsWith("Overview:"));
+    return [`${overview.title}\n${overview.body}`, employmentHistory];
+  }
   const query = new Set(tokens(latest));
   const shortFollowUp = query.size < 3 && users.length > 1;
   const employmentQuestion = /\b(?:jobs?|employment|employer|career|work history|stelle|stellen|arbeitgeber|werdegang)\b/i.test(latest)

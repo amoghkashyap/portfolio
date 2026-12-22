@@ -73,6 +73,9 @@ Public content updates are included on the next deployment. Unmatched questions
 receive a local no-match answer without calling the model. Keyword retrieval
 can miss paraphrases; it is not semantic search.
 Publication and DOI search terms include common English and German variants.
+General experience questions and corrections retrieve the profile's stated
+experience and employment timeline, rather than deriving total experience
+from an individual project or testimonial. Model answers can still be wrong.
 Chat-only citizenship and work-eligibility facts are stored separately in
 `netlify/lib/assistant-facts.mjs`; they are not rendered on the website or
 included in the manual AI Search export. They can still be disclosed through
@@ -98,16 +101,24 @@ CLOUDFLARE_AI_TOKEN=your-runtime-token
 
 The [Workers AI REST endpoint](https://developers.cloudflare.com/workers-ai/get-started/rest-api/)
 requires **Workers AI: Read** and **Workers AI: Edit** on your account.
-Keep the token server-side. The model defaults to
-`@cf/meta/llama-3.1-8b-instruct-fp8-fast` by default, with at most 300 output
-tokens. To choose another [Workers AI model](https://developers.cloudflare.com/workers-ai/models/),
-set `CLOUDFLARE_AI_MODEL` to its exact model ID, for example
-`@cf/meta/llama-3.3-70b-instruct-fp8-fast`. Set it in Netlify's Functions
-environment and redeploy to change production; for local tests, set it in
-`.env` and restart `netlify dev`. The [model comparison](architecture/model-comparison.md)
-shows the speed, quality and usage trade-offs tested so far. Some models require
-paid billing or have different costs and API capabilities. No AI Search
-permissions are needed.
+Keep the token server-side. To switch the Cloudflare model for the whole site,
+set `CLOUDFLARE_AI_MODEL` to one of these exact IDs:
+
+| Model | `CLOUDFLARE_AI_MODEL` | Trade-off |
+| --- | --- | --- |
+| Llama 3.1 8B (default) | `@cf/meta/llama-3.1-8b-instruct-fp8-fast` | Faster and lower usage |
+| Llama 3.3 70B | `@cf/meta/llama-3.3-70b-instruct-fp8-fast` | Higher usage; better on the tested experience follow-up |
+
+For production, set `ASK_PROVIDER=cloudflare` and `CLOUDFLARE_AI_MODEL` in
+Netlify's Functions environment, then redeploy. For local testing, add the same
+settings to `.env` and restart `netlify dev`. Unset `CLOUDFLARE_AI_MODEL` to
+return to 8B. This setting does not affect Gemini or the prewritten suggested
+answers.
+
+The [model comparison](architecture/model-comparison.md) shows tested trade-offs.
+Other [Workers AI models](https://developers.cloudflare.com/workers-ai/models/)
+may require different costs or API capabilities. No AI Search permissions are
+needed. Each model call allows at most 300 output tokens.
 
 On the **Workers Free** plan, Workers AI includes 10,000 Neurons per day and
 rejects requests once the allowance is exhausted. This function never retries

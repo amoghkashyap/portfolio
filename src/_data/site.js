@@ -270,7 +270,8 @@ export default {
     ],
     skillsTitle: { en: "Toolbox", de: "Werkzeugkasten" },
     skills: [
-      { group: { en: "Cloud & AWS services", de: "Cloud & AWS-Dienste" }, items: ["AWS", "Azure", "GCP (Google Cloud)", "SageMaker", "Bedrock", "Glue", "EC2", "ECS Fargate", "EKS", "Lambda", "S3", "VPC", "IAM", "KMS", "Secrets Manager", "Step Functions", "SNS", "SQS", "Kinesis", "Athena", "CloudWatch", "CloudTrail"] },
+      { group: { en: "Cloud platforms", de: "Cloud-Plattformen" }, items: ["AWS", "Azure", "GCP (Google Cloud)"] },
+      { group: { en: "AWS services", de: "AWS-Dienste" }, items: ["SageMaker", "Bedrock", "Glue", "EC2", "ECS Fargate", "EKS", "Lambda", "S3", "VPC", "IAM", "KMS", "Secrets Manager", "Step Functions", "SNS", "SQS", "Kinesis", "Athena", "CloudWatch", "CloudTrail"] },
       { group: { en: "Architecture & AI", de: "Architektur & KI" }, items: ["Solution Architecture", "Platform Engineering", "ML Training Pipelines", "AI Deployment", "Multi-Account Architecture", "Cloud Governance", "Microservices", "Serverless", "Event-Driven Architecture", "Distributed Systems", "High Availability", "Disaster Recovery", "ADRs", "AI guardrails", "Agent skills", "Plugin development", "AI workflow automation"] },
       { group: { en: "Infrastructure & DevOps", de: "Infrastruktur & DevOps" }, items: ["AWS CDK", "CloudFormation", "Terraform", "Docker", "Kubernetes", "Jenkins", "GitLab CI", "CodePipeline", "CodeBuild", "CI/CD", "Git", "AWS Cost Optimization", "SLIs/SLOs/SLAs"] },
       { group: { en: "Programming & scripting", de: "Programmierung & Skripting" }, items: ["Python", "C#", "Go", "Java", "C++", "JavaScript", "Bash", "Node.js"] },

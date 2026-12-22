@@ -525,13 +525,21 @@
       "skills": [
         {
           "group": {
-            "en": "Cloud & AWS services",
-            "de": "Cloud & AWS-Dienste"
+            "en": "Cloud platforms",
+            "de": "Cloud-Plattformen"
           },
           "items": [
             "AWS",
             "Azure",
-            "GCP (Google Cloud)",
+            "GCP (Google Cloud)"
+          ]
+        },
+        {
+          "group": {
+            "en": "AWS services",
+            "de": "AWS-Dienste"
+          },
+          "items": [
             "SageMaker",
             "Bedrock",
             "Glue",

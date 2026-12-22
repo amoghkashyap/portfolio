@@ -10,6 +10,7 @@ const cloudflareEnv = {
   CLOUDFLARE_AI_TOKEN: "test-cloudflare-token",
   CLOUDFLARE_AI_MODEL: undefined,
 };
+let nextTestIp = 1;
 
 function setEnv(t, overrides) {
   for (const [key, value] of Object.entries(overrides)) {
@@ -27,14 +28,14 @@ function question(lang = "en", text = "What does Amogh do?") {
   return ask(new Request("https://example.com/api/ask", {
     method: "POST",
     body: JSON.stringify({ lang, messages: [{ role: "user", text }] }),
-  }), { ip: "192.0.2.1" });
+  }), { ip: `192.0.2.${nextTestIp++}` });
 }
 
 function conversation(lang, messages) {
   return ask(new Request("https://example.com/api/ask", {
     method: "POST",
     body: JSON.stringify({ lang, messages }),
-  }), { ip: "192.0.2.2" });
+  }), { ip: `192.0.2.${nextTestIp++}` });
 }
 
 test("Salary requests and follow-ups get a localized refusal without a model call", async (t) => {
@@ -67,13 +68,27 @@ test("Both providers cannot return salary-related model answers", async (t) => {
   const fetch = t.mock.method(globalThis, "fetch");
   for (const provider of ["cloudflare", "gemini"]) {
     process.env.ASK_PROVIDER = provider;
-    for (const answer of ["His salary is 777777 euros.", "He makes €777777 per year."]) {
+    for (const answer of ["His salary is 777777 euros.", "He makes €777777 per year.", "He earned 777777 euros."]) {
       fetch.mock.mockImplementation(async () => Response.json(provider === "gemini"
         ? { candidates: [{ content: { parts: [{ text: answer }] } }] }
         : { success: true, result: { response: answer } }));
       const res = await question("en", "What does Amogh do?");
       assert.deepEqual(await res.json(), { answer: site.ask.salaryRefusal.en }, provider);
     }
+  }
+});
+
+test("Education answers using earned are not mistaken for salary disclosures", async (t) => {
+  setEnv(t, { ...cloudflareEnv, GEMINI_API_KEY: "test-gemini-key" });
+  const fetch = t.mock.method(globalThis, "fetch");
+  const answer = "Amogh earned his Master of Science at Darmstadt University of Applied Sciences.";
+  for (const provider of ["cloudflare", "gemini"]) {
+    process.env.ASK_PROVIDER = provider;
+    fetch.mock.mockImplementation(async () => Response.json(provider === "gemini"
+      ? { candidates: [{ content: { parts: [{ text: answer }] } }] }
+      : { success: true, result: { response: answer } }));
+    const res = await question("en", "Where did he study?");
+    assert.deepEqual(await res.json(), { answer }, provider);
   }
 });
 
@@ -346,6 +361,40 @@ test("Short follow-ups retrieve the previous user's topic, not assistant claims"
   ]);
   assert.match(excerpts.join("\n"), /12 plants/);
   assert.doesNotMatch(excerpts.join("\n"), /moon landing/);
+});
+
+test("Experience questions and corrections retrieve the overall experience and current role", () => {
+  for (const messages of [
+    [{ role: "user", text: "Wie viele Jahre Berufserfahrung hat er?" }],
+    [{ role: "user", text: "How many years of experience does he have?" }],
+    [
+      { role: "user", text: "how many years of experience does he have?" },
+      { role: "assistant", text: "Amogh has 8+ years of experience." },
+      { role: "user", text: "you said 2 earlier" },
+    ],
+  ]) {
+    const excerpts = retrievePortfolio(messages);
+    const context = excerpts.join("\n");
+    assert.match(context, /8\+ years/i, messages.at(-1).text);
+    assert.match(context, /Volkswagen AG:[^\n]*Present/i, messages.at(-1).text);
+    assert.ok(excerpts.length <= 3);
+    assert.ok(context.length <= 5020);
+  }
+});
+
+test("Reported correction sends current experience facts to Cloudflare", async (t) => {
+  setEnv(t, cloudflareEnv);
+  const fetch = t.mock.method(globalThis, "fetch", async () =>
+    Response.json({ success: true, result: { response: "Amogh has 8+ years of experience." } }));
+  const res = await conversation("en", [
+    { role: "user", text: "how many years of experience does he have?" },
+    { role: "assistant", text: "Amogh has 8+ years of experience." },
+    { role: "user", text: "you said 2 earlier" },
+  ]);
+  assert.equal(res.status, 200);
+  const prompt = JSON.parse(fetch.mock.calls[0].arguments[1].body).messages[0].content;
+  assert.match(prompt, /8\+ years/);
+  assert.match(prompt, /Volkswagen AG:[^\n]*Present/i);
 });
 
 test("Employment questions retrieve the current and previous roles, including after unrelated questions", () => {
