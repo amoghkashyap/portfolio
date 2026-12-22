@@ -80,11 +80,15 @@ function overallExperienceQuestion(question) {
     || /\b(?:wie viele|wie viel|wieviel)\b.*\b(?:berufserfahrung|arbeitserfahrung|erfahrung)\b/i.test(question);
 }
 
+function correctionQuestion(question) {
+  return /\b(?:you said|you mentioned|you wrote|du hast|sie haben)\b.*\b(?:earlier|before|zuvor|vorher|gesagt|erwähnt)\b/i.test(question);
+}
+
 export function retrievePortfolio(messages) {
   const users = messages.filter((message) => message.role === "user");
   const latest = users.at(-1)?.text ?? "";
-  const correction = /\b(?:you said|you mentioned|you wrote|du hast|sie haben)\b.*\b(?:earlier|before|zuvor|vorher|gesagt|erwähnt)\b/i.test(latest);
-  if (overallExperienceQuestion(latest) || (correction && overallExperienceQuestion(users.at(-2)?.text ?? ""))) {
+  const topic = correctionQuestion(latest) ? users.findLast(({ text }) => !correctionQuestion(text))?.text : latest;
+  if (overallExperienceQuestion(topic ?? "")) {
     const overview = documents.find((doc) => doc.title.startsWith("Overview:"));
     return [`${overview.title}\n${overview.body}`, employmentHistory];
   }

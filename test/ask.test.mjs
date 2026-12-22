@@ -390,11 +390,34 @@ test("Reported correction sends current experience facts to Cloudflare", async (
     { role: "user", text: "how many years of experience does he have?" },
     { role: "assistant", text: "Amogh has 8+ years of experience." },
     { role: "user", text: "you said 2 earlier" },
+    { role: "assistant", text: "Amogh has more than 2 years of experience, based on his work at IMS Gear (2021-2022) and Volkswagen AG (2022-2024)." },
+    { role: "user", text: "you said 2 earlier" },
   ]);
   assert.equal(res.status, 200);
   const prompt = JSON.parse(fetch.mock.calls[0].arguments[1].body).messages[0].content;
   assert.match(prompt, /8\+ years/);
   assert.match(prompt, /Volkswagen AG:[^\n]*Present/i);
+});
+
+test("Repeated experience corrections do not cross a topic change", () => {
+  const german = retrievePortfolio([
+    { role: "user", text: "Wie viele Jahre Berufserfahrung hat er?" },
+    { role: "assistant", text: "Er hat 8+ Jahre Berufserfahrung." },
+    { role: "user", text: "Du hast vorher 2 gesagt" },
+    { role: "assistant", text: "Er hat 2 Jahre Erfahrung." },
+    { role: "user", text: "Du hast vorher 2 gesagt" },
+  ]).join("\n");
+  assert.match(german, /8\+ years/i);
+  assert.match(german, /Volkswagen AG:[^\n]*Present/i);
+
+  const changedTopic = retrievePortfolio([
+    { role: "user", text: "How many years of experience does he have?" },
+    { role: "assistant", text: "8+ years." },
+    { role: "user", text: "What publications does he have?" },
+    { role: "assistant", text: "Two publications." },
+    { role: "user", text: "you said 2 earlier" },
+  ]).join("\n");
+  assert.doesNotMatch(changedTopic, /Employment history, most recent first:/);
 });
 
 test("Employment questions retrieve the current and previous roles, including after unrelated questions", () => {

@@ -73,9 +73,10 @@ Public content updates are included on the next deployment. Unmatched questions
 receive a local no-match answer without calling the model. Keyword retrieval
 can miss paraphrases; it is not semantic search.
 Publication and DOI search terms include common English and German variants.
-General experience questions and corrections retrieve the profile's stated
-experience and employment timeline, rather than deriving total experience
-from an individual project or testimonial. Model answers can still be wrong.
+General experience questions and consecutive corrections retrieve the profile's
+stated experience and employment timeline, rather than deriving total experience
+from an individual project or testimonial, while the original question remains
+in the bounded chat history. Model answers can still be wrong.
 Chat-only citizenship and work-eligibility facts are stored separately in
 `netlify/lib/assistant-facts.mjs`; they are not rendered on the website or
 included in the manual AI Search export. They can still be disclosed through
